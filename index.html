@@ -83,12 +83,28 @@ textarea{min-height:90px}
 .dot.g{background:#2fb344}
 .qa,.qs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .qa .btn,.qs .btn{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.page{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:25;overflow:auto;display:none}
+.page.show{display:block}
+.ph{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;border-bottom:5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:2}
+.ph h2{margin:0;font-size:22px;font-weight:700}
+.pw{max-width:560px;margin:0 auto;padding:6px 16px calc(60px + env(safe-area-inset-bottom,0px))}
+.pw h4{margin:22px 0 8px;font-size:14px;color:var(--mute);font-weight:700}
+.seg{display:flex;gap:6px;padding:4px;border:2px solid var(--ink);border-radius:16px;background:var(--faint)}
+.seg button{flex:1;font:inherit;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:12px;min-height:44px;cursor:pointer;font-weight:500}
+.seg button.on{background:var(--card);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:700}
+.sws{display:flex;gap:14px;flex-wrap:wrap;padding:4px 6px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;padding:0;font-size:20px;font-weight:700;color:var(--ink);display:grid;place-items:center}
+.sw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:14px}
+.sd{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--faint);margin-left:8px;vertical-align:middle}
+.sd.g{background:#2fb344}.sd.y{background:var(--yel)}.sd.r{background:var(--red)}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 #ovLogin{align-items:center;padding:16px}#ovLogin .sheet{border-radius:20px;box-shadow:5px 5px 0 var(--ink);text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>CoopTalk</h1><button class="btn" id="bSet" aria-label="ตั้งค่า สำรองข้อมูล">⚙</button></header>
+<header><h1>CoopTalk<i id="syncDot" class="sd" role="img" aria-label="กำลังเชื่อมต่อ…" title="กำลังเชื่อมต่อ…"></i></h1><button class="btn" id="bSet" aria-label="ตั้งค่า สำรองข้อมูล">⚙</button></header>
 <div class="bar"><button class="btn month" id="bMonth"></button><button class="btn" id="bView" aria-label="สลับมุมมองสัปดาห์/เดือน">▦</button><button class="btn" id="bDl" aria-label="ดาวน์โหลดตารางเดือนนี้">⬇</button><button class="btn" id="bToday">วันนี้</button></div>
 <div id="cal"></div>
 <div class="sec"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="btn pri" id="bAdd">+ เพิ่มนัด</button></div>
@@ -129,13 +145,29 @@ textarea{min-height:90px}
 <div class="acts"><button class="btn" id="mCancel">ปิด</button><button class="btn pri" id="mSave">บันทึกการเลื่อน</button></div>
 </div></div>
 
-<div class="ov" id="ovSet"><div class="sheet" role="dialog" aria-modal="true">
-<h3>สำรอง / ส่งต่อข้อมูล</h3>
-<div class="sub" id="sUser"></div><div class="sub">ข้อมูลซิงก์กับบัญชี Google ของคุณอัตโนมัติ ปุ่มด้านล่างใช้สำรองเป็นข้อความหรือนำเข้าข้อมูลเดิม</div>
-<textarea id="sBox" style="min-height:160px;margin-top:10px"></textarea>
+<div class="page" id="ovSet" role="dialog" aria-modal="true" aria-label="การตั้งค่า">
+<div class="ph"><button class="btn" id="sClose" aria-label="ย้อนกลับ">‹</button><h2>การตั้งค่า</h2></div>
+<div class="pw">
+<h4>ธีมสี</h4>
+<div class="seg" id="segTheme"><button data-th="light">สว่าง</button><button data-th="dark">มืด</button><button data-th="auto">ตามเครื่อง</button></div>
+<h4>สีเน้น</h4>
+<div class="sws" id="sws"></div>
+<div class="sub" style="margin-top:6px">ธีมและสีเน้นจำแยกตามแต่ละเครื่อง</div>
+<h4>นัดใหม่</h4>
+<div class="box"><div class="sub">เวลาเริ่มต้นเมื่อกด “+ เพิ่มนัด”</div>
+<div class="row"><div><label for="pS">เริ่ม</label><input id="pS" type="time"></div><div><label for="pE">จบ</label><input id="pE" type="time"></div></div>
+<div class="err" id="pErr" role="alert"></div></div>
+<h4>บัญชีและการซิงก์</h4>
+<div class="box"><div class="sub" id="sUser"></div><div style="margin-top:4px"><b id="sSync">กำลังเชื่อมต่อ…</b></div>
+<div class="acts"><button class="btn" id="sOut">ออกจากระบบ</button></div></div>
+<h4>จัดการนัดเก่า</h4>
+<div class="box"><div class="sub" id="oldInfo"></div>
+<div class="acts"><button class="btn del" id="bOld">ลบนัดที่ผ่านมาแล้ว</button></div></div>
+<h4>ขั้นสูง</h4>
+<div class="box"><details><summary>ส่งออก / นำเข้า / คัดลอกตาราง</summary>
+<textarea id="sBox" style="min-height:140px"></textarea>
 <div class="acts"><button class="btn" id="sTxt">ตารางแบบข้อความ</button><button class="btn" id="sExp">ส่งออกข้อมูล</button><button class="btn" id="sImp">นำเข้าจากกล่องนี้</button></div>
-<div class="sub" id="sMsg" style="margin-top:8px" role="status"></div>
-<div class="acts"><button class="btn" id="sOut">ออกจากระบบ</button><button class="btn" id="sClose">ปิด</button></div>
+<div class="sub" id="sMsg" style="margin-top:8px" role="status"></div></details></div>
 </div></div>
 
 <script>
@@ -203,7 +235,7 @@ function openForm(id){
  editId=id;var it=items.filter(function(x){return x.id===id})[0];
  $('fTitle').textContent=it?'แก้ไขนัด':'เพิ่มนัด';
  $('fCo').value=it?it.company:'';$('fDate').value=it?it.date:sel;
- $('fS').value=it?it.start:'09:00';$('fE').value=it?it.end:'10:30';
+ $('fS').value=it?it.start:prefs.ds;$('fE').value=it?it.end:prefs.de;
  $('fRoom').value=it?it.room:'';$('fNote').value=it?it.note:'';$('fSt').value=it?it.status:'ok';
  $('fDel').style.display=it?'':'none';$('fDel').textContent='ลบนัด';$('fErr').textContent='';
  $('ovForm').classList.add('show');$('fCo').focus();
@@ -253,7 +285,7 @@ $('fCancel').onclick=closeAll;$('fSave').onclick=saveForm;
 $('fDel').onclick=function(){
  if($('fDel').textContent!=='กดอีกครั้งเพื่อลบ'){$('fDel').textContent='กดอีกครั้งเพื่อลบ';return}
  items=items.filter(function(x){return x.id!==editId});save();closeAll();render()};
-$('bSet').onclick=function(){$('sBox').value='';$('sMsg').textContent='';$('ovSet').classList.add('show')};
+$('bSet').onclick=function(){$('sBox').value='';$('sMsg').textContent='';renderSettings();$('ovSet').classList.add('show');setSync(syncState)};
 $('sClose').onclick=closeAll;
 function tryCopy(){try{navigator.clipboard.writeText($('sBox').value).then(function(){$('sMsg').textContent='คัดลอกแล้ว'},function(){$('sMsg').textContent='เลือกข้อความในกล่องแล้วคัดลอกเอง'})}catch(e){$('sMsg').textContent='เลือกข้อความในกล่องแล้วคัดลอกเอง'}}
 $('sTxt').onclick=function(){$('sBox').value=textExport();tryCopy()};
@@ -261,7 +293,11 @@ $('sExp').onclick=function(){$('sBox').value=JSON.stringify(items);tryCopy()};
 $('sImp').onclick=function(){
  try{var a=JSON.parse($('sBox').value);if(!Array.isArray(a))throw 0;items=a;save();render();$('sMsg').textContent='นำเข้าแล้ว '+a.length+' นัด'}catch(e){$('sMsg').textContent='นำเข้าไม่ได้ ข้อมูลในกล่องต้องเป็นข้อมูลที่ส่งออกจากแอปนี้'}};
 $('ovForm').addEventListener('click',function(e){if(e.target===this)closeAll()});
-$('ovSet').addEventListener('click',function(e){if(e.target===this)closeAll()});
+$('ovSet').addEventListener('click',function(e){
+ var t=e.target,th=t.closest('[data-th]'),ac=t.closest('[data-ac]');
+ if(th){prefs.theme=th.dataset.th;savePrefs();applyLook();renderSettings();return}
+ if(ac){prefs.accent=+ac.dataset.ac;savePrefs();applyLook();renderSettings()}
+});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
 var NL=String.fromCharCode(10),PER=17,DW=1240;
 function monthRows(){var ym=sel.slice(0,7);return items.filter(function(i){return i.date.indexOf(ym)===0}).sort(byTime)}
@@ -319,6 +355,49 @@ async function doDl(kind){
 $('bDl').onclick=function(){var d=pd(sel);$('dTitle2').textContent='ดาวน์โหลดตาราง'+TM[d.getMonth()]+' '+(d.getFullYear()+543);$('dMsg').textContent='';$('ovDl').classList.add('show')};
 $('dPdf').onclick=function(){doDl('pdf')};$('dPng').onclick=function(){doDl('png')};$('dClose').onclick=closeAll;
 $('ovDl').addEventListener('click',function(e){if(e.target===this)closeAll()});
+var PAL=[['ฟ้า','#a8d8ff','#2f6a9c'],['เหลือง','#ffe66d','#7d6c0d'],['ชมพู','#ff9e9e','#a84c52'],['เขียวมินต์','#9fd8cf','#2f7f76'],['เขียวอ่อน','#c3e0bb','#4a7f45']];
+var PK='cooptalk.prefs',prefs={theme:'auto',accent:0,ds:'09:00',de:'10:30'};
+try{var pp=JSON.parse(localStorage.getItem(PK)||'{}');for(var pk in pp)prefs[pk]=pp[pk]}catch(e){}
+function savePrefs(){try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}}
+var mq=window.matchMedia('(prefers-color-scheme: dark)');
+function isDark(){return prefs.theme==='dark'||(prefs.theme==='auto'&&mq.matches)}
+function applyLook(){
+ var de=document.documentElement,p=PAL[prefs.accent]||PAL[0];
+ if(prefs.theme==='auto')de.removeAttribute('data-theme');else de.setAttribute('data-theme',prefs.theme);
+ de.style.setProperty('--blue',isDark()?p[2]:p[1]);
+}
+if(mq.addEventListener)mq.addEventListener('change',function(){applyLook();renderSettings()});
+var syncState='connecting',oldAsk=false;
+function setSync(st){
+ syncState=st;var off=!navigator.onLine,t,c='';
+ if(st==='error'){t='ซิงก์ไม่สำเร็จ ลองรีเฟรชหน้าหรือเช็กอินเทอร์เน็ต';c='r'}
+ else if(off){t='ออฟไลน์'+(window.syncPend?' รออัปโหลด':' ใช้ข้อมูลล่าสุดในเครื่อง');c='y'}
+ else if(st==='pending'){t='กำลังอัปโหลด…';c='y'}
+ else if(st==='synced'){t='ซิงก์แล้ว ✓';c='g'}
+ else t='กำลังเชื่อมต่อ…';
+ $('sSync').textContent=t;var d=$('syncDot');d.className='sd '+c;d.setAttribute('aria-label',t);d.title=t;
+}
+window.addEventListener('online',function(){setSync(syncState)});
+window.addEventListener('offline',function(){setSync(syncState)});
+function oldCount(){var t=f(new Date());return items.filter(function(i){return i.date<t}).length}
+function renderSettings(){
+ var th=document.querySelectorAll('#segTheme button');
+ for(var i=0;i<th.length;i++)th[i].classList.toggle('on',th[i].dataset.th===prefs.theme);
+ $('sws').innerHTML=PAL.map(function(p,i){var on=i===prefs.accent;return '<button class="sw'+(on?' on':'')+'" data-ac="'+i+'" style="background:'+(isDark()?p[2]:p[1])+'" aria-label="สีเน้น '+p[0]+'" aria-pressed="'+on+'">'+(on?'✓':'')+'</button>'}).join('');
+ $('pS').value=prefs.ds;$('pE').value=prefs.de;$('pErr').textContent='';
+ var n=oldCount();oldAsk=false;$('bOld').textContent='ลบนัดที่ผ่านมาแล้ว';
+ $('bOld').style.display=n?'':'none';
+ $('oldInfo').textContent=n?'มี '+n+' นัดที่ผ่านมาแล้ว (ก่อนวันนี้) ลบได้เมื่อสิ้นเทอม ควรดาวน์โหลดตารางเก็บไว้ก่อน เพราะลบแล้วย้อนกลับไม่ได้':'ยังไม่มีนัดที่ผ่านมาแล้ว';
+}
+function onDef(){var a=$('pS').value,b=$('pE').value;if(!a||!b)return;if(mins(b)<=mins(a)){$('pErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}$('pErr').textContent='';prefs.ds=a;prefs.de=b;savePrefs()}
+$('pS').onchange=onDef;$('pE').onchange=onDef;
+$('bOld').onclick=function(){
+ var n=oldCount();if(!n)return;
+ if(!oldAsk){oldAsk=true;$('bOld').textContent='กดอีกครั้งเพื่อลบ '+n+' นัด';return}
+ var t=f(new Date());items=items.filter(function(i){return i.date>=t});save();render();renderSettings();
+ $('oldInfo').textContent='ลบนัดที่ผ่านมาแล้ว '+n+' นัด เรียบร้อย';
+};
+applyLook();
 $('mP1').onclick=function(){bump(1)};$('mP7').onclick=function(){bump(7)};$('mRm').onclick=function(){$('mRoom').focus();$('mRoom').select()};
 $('mCancel').onclick=closeAll;$('mSave').onclick=saveMove;
 $('ovMove').addEventListener('click',function(e){if(e.target===this)closeAll()});
@@ -332,7 +411,8 @@ const firebaseConfig={apiKey:"AIzaSyC5Y-jH79lgxYQbwmK8IP2q-wdOjjj2fBA",authDomai
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});
 const g=i=>document.getElementById(i);
 let unsub=null,ref=null;
-window.cloudSave=function(){if(!ref)return;setDoc(ref,{items:window.items,updated:Date.now()}).catch(function(e){g('sMsg').textContent='บันทึกขึ้นระบบไม่สำเร็จ: '+(e.code||'error')})};
+window.syncPend=0;
+window.cloudSave=function(){if(!ref)return;window.syncPend++;window.setSync('pending');setDoc(ref,{items:window.items,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 onAuthStateChanged(auth,function(u){
  if(unsub){unsub();unsub=null}
  if(!u){ref=null;window.items=[];window.render();g('ovLogin').classList.add('show');return}
@@ -343,7 +423,8 @@ onAuthStateChanged(auth,function(u){
   if(s.exists()){window.items=s.data().items||[]}
   else if(!s.metadata.fromCache){setDoc(ref,{items:window.items,updated:Date.now()})}
   window.render();
- },function(e){g('sMsg').textContent='อ่านข้อมูลไม่ได้: '+(e.code||'error')});
+  if(!window.syncPend)window.setSync(s.metadata.fromCache?'connecting':'synced');
+ },function(e){window.setSync('error')});
 });
 g('bLogin').onclick=function(){g('lMsg').textContent='';signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){g('lMsg').textContent='เข้าสู่ระบบไม่สำเร็จ ('+(e.code||'error')+')'})};
 g('sOut').onclick=function(){signOut(auth);window.closeAll()};
