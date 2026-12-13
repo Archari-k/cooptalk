@@ -83,6 +83,15 @@ textarea{min-height:90px}
 .dot.g{background:#2fb344}
 .qa,.qs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .qa .btn,.qs .btn{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+header{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
+header h1{font-size:19px;white-space:nowrap}
+.who{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;min-width:0;text-align:left}
+.nm{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:84px}
+.av{border-radius:50%;border:2px solid var(--ink);background:var(--blue);color:var(--onblue);display:grid;place-items:center;overflow:hidden;font-weight:700;flex:none;box-shadow:2px 2px 0 var(--ink)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.sm{width:42px;height:42px;font-size:18px}
+.av.big{width:76px;height:76px;font-size:32px}
+.prof{display:flex;gap:14px;align-items:center}
 .page{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:25;overflow:auto;display:none}
 .page.show{display:block}
 .ph{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;border-bottom:5px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:2}
@@ -104,7 +113,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </head>
 <body>
 <div class="wrap">
-<header><h1>CoopTalk<i id="syncDot" class="sd" role="img" aria-label="กำลังเชื่อมต่อ…" title="กำลังเชื่อมต่อ…"></i></h1><button class="btn" id="bSet" aria-label="ตั้งค่า สำรองข้อมูล">⚙</button></header>
+<header><button class="who" id="bWho" aria-label="เปิดโปรไฟล์และการตั้งค่า"><span class="av sm" id="avSm"></span><span class="nm" id="nmSm"></span></button><h1>CoopTalk<i id="syncDot" class="sd" role="img" aria-label="กำลังเชื่อมต่อ…" title="กำลังเชื่อมต่อ…"></i></h1><button class="btn" id="bSet" style="justify-self:end" aria-label="ตั้งค่า">⚙</button></header>
 <div class="bar"><button class="btn month" id="bMonth"></button><button class="btn" id="bView" aria-label="สลับมุมมองสัปดาห์/เดือน">▦</button><button class="btn" id="bDl" aria-label="ดาวน์โหลดตารางเดือนนี้">⬇</button><button class="btn" id="bToday">วันนี้</button></div>
 <div id="cal"></div>
 <div class="sec"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="btn pri" id="bAdd">+ เพิ่มนัด</button></div>
@@ -117,7 +126,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <h3 id="fTitle">เพิ่มนัด</h3>
 <label for="fCo">ชื่อบริษัท</label><input id="fCo" placeholder="เช่น บริษัท ABC จำกัด">
 <label for="fDate">วันที่</label><input id="fDate" type="date">
-<div class="row"><div><label for="fS">เริ่ม</label><input id="fS" type="time"></div><div><label for="fE">จบ</label><input id="fE" type="time"></div></div>
+<div class="row"><div><label for="fS">เริ่ม</label><input id="fS" type="time"></div><div><label for="fE">จบ (ไม่ใส่ก็ได้)</label><input id="fE" type="time"></div></div>
 <label for="fRoom">ห้อง / ตึก</label><input id="fRoom" placeholder="เช่น ห้อง 301 ตึก 9">
 <label for="fNote">ลิงก์ / หมายเหตุ</label><textarea id="fNote" placeholder="เช่น ลิงก์ Zoom หรือสิ่งที่ต้องเตรียม"></textarea>
 <label for="fSt">สถานะ</label><select id="fSt"><option value="ok">ปกติ</option><option value="cancel">ยกเลิก</option></select>
@@ -139,7 +148,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <h3 id="mTitle">เลื่อนนัด</h3>
 <div class="qs"><button class="btn" id="mP1">+1 วัน</button><button class="btn" id="mP7">+1 สัปดาห์</button><button class="btn" id="mRm">เปลี่ยนห้อง</button></div>
 <label for="mDate">วันที่</label><input id="mDate" type="date">
-<div class="row"><div><label for="mS">เริ่ม</label><input id="mS" type="time"></div><div><label for="mE">จบ</label><input id="mE" type="time"></div></div>
+<div class="row"><div><label for="mS">เริ่ม</label><input id="mS" type="time"></div><div><label for="mE">จบ (ไม่ใส่ก็ได้)</label><input id="mE" type="time"></div></div>
 <label for="mRoom">ห้อง / ตึก</label><input id="mRoom">
 <div class="err" id="mErr" role="alert"></div>
 <div class="acts"><button class="btn" id="mCancel">ปิด</button><button class="btn pri" id="mSave">บันทึกการเลื่อน</button></div>
@@ -148,15 +157,15 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="page" id="ovSet" role="dialog" aria-modal="true" aria-label="การตั้งค่า">
 <div class="ph"><button class="btn" id="sClose" aria-label="ย้อนกลับ">‹</button><h2>การตั้งค่า</h2></div>
 <div class="pw">
+<h4>โปรไฟล์</h4>
+<div class="box"><div class="prof"><div class="av big" id="avBig"></div><div style="flex:1;min-width:0"><label for="pName" style="margin-top:0">ชื่อ</label><input id="pName" maxlength="30" autocomplete="off"></div></div>
+<div class="acts"><button class="btn" id="pPick">เปลี่ยนรูป</button><button class="btn" id="pDel">ลบรูป</button></div>
+<div class="err" id="pErr2" role="alert"></div><input type="file" id="pFile" accept="image/*" hidden></div>
 <h4>ธีมสี</h4>
 <div class="seg" id="segTheme"><button data-th="light">สว่าง</button><button data-th="dark">มืด</button><button data-th="auto">ตามเครื่อง</button></div>
 <h4>สีเน้น</h4>
 <div class="sws" id="sws"></div>
 <div class="sub" style="margin-top:6px">ธีมและสีเน้นจำแยกตามแต่ละเครื่อง</div>
-<h4>นัดใหม่</h4>
-<div class="box"><div class="sub">เวลาเริ่มต้นเมื่อกด “+ เพิ่มนัด”</div>
-<div class="row"><div><label for="pS">เริ่ม</label><input id="pS" type="time"></div><div><label for="pE">จบ</label><input id="pE" type="time"></div></div>
-<div class="err" id="pErr" role="alert"></div></div>
 <h4>บัญชีและการซิงก์</h4>
 <div class="box"><div class="sub" id="sUser"></div><div style="margin-top:4px"><b id="sSync">กำลังเชื่อมต่อ…</b></div>
 <div class="acts"><button class="btn" id="sOut">ออกจากระบบ</button></div></div>
@@ -187,7 +196,9 @@ function $(i){return document.getElementById(i)}
 var todayS=f(new Date()),sel=todayS,mview=false,editId=null;
 function mins(t){var a=(t||'0:0').split(':');return +a[0]*60+ +a[1]}
 function byTime(a,b){return a.date<b.date?-1:a.date>b.date?1:mins(a.start)-mins(b.start)}
-function clash(it){if(it.status==='cancel')return false;return items.some(function(o){return o.id!==it.id&&o.status!=='cancel'&&o.date===it.date&&mins(o.start)<mins(it.end)&&mins(it.start)<mins(o.end)})}
+function em(x){return x.end?mins(x.end):mins(x.start)+1}
+function tr(x){return x.start+(x.end?'–'+x.end:'')}
+function clash(it){if(it.status==='cancel')return false;return items.some(function(o){return o.id!==it.id&&o.status!=='cancel'&&o.date===it.date&&mins(o.start)<em(it)&&mins(it.start)<em(o)})}
 
 function renderCal(){
  var d=pd(sel),h='';
@@ -216,9 +227,9 @@ function card(it){
  if(clash(it))tags+='<span class="tag red">เวลาชน</span>';
  if(it.done)tags+='<span class="tag gray">เข้าแล้ว</span>';
  var old='';
- if(it.changes&&it.changes.length){var o=it.changes[0];old='<div class="old">เดิม: '+short(o.date)+' '+esc(o.start)+'–'+esc(o.end)+(o.room?' · '+esc(o.room):'')+'</div>'}
+ if(it.changes&&it.changes.length){var o=it.changes[0];old='<div class="old">เดิม: '+short(o.date)+' '+esc(tr(o))+(o.room?' · '+esc(o.room):'')+'</div>'}
  var n=it.note?(/^https?:\/\//.test(it.note)?'<div class="note"><a href="'+esc(it.note)+'" target="_blank" rel="noopener">'+esc(it.note)+'</a></div>':'<div class="note">'+esc(it.note)+'</div>'):'';
- return '<div class="card'+(it.status==='cancel'?' cancel':'')+'" data-id="'+it.id+'"><button class="chk'+(it.done?' on':'')+'" data-chk="'+it.id+'" aria-label="ทำเครื่องหมายว่าเข้าฟังแล้ว">'+(it.done?'✓':'')+'</button><div class="mid"><div class="ttl">'+esc(it.company)+'</div><div class="tags">'+tags+'</div><div class="meta"><b>'+esc(it.start)+'–'+esc(it.end)+'</b>'+(it.room?' · '+esc(it.room):'')+'</div>'+old+n+'<div class="qa"><button class="btn" data-mv="'+it.id+'">เลื่อน</button><button class="btn'+(it.status==='cancel'?' pri':'')+'" data-cx="'+it.id+'">'+(it.status==='cancel'?'คืนนัด':'ยกเลิก')+'</button></div></div></div>';
+ return '<div class="card'+(it.status==='cancel'?' cancel':'')+'" data-id="'+it.id+'"><button class="chk'+(it.done?' on':'')+'" data-chk="'+it.id+'" aria-label="ทำเครื่องหมายว่าเข้าฟังแล้ว">'+(it.done?'✓':'')+'</button><div class="mid"><div class="ttl">'+esc(it.company)+'</div><div class="tags">'+tags+'</div><div class="meta"><b>'+esc(tr(it))+'</b>'+(it.room?' · '+esc(it.room):'')+'</div>'+old+n+'<div class="qa"><button class="btn" data-mv="'+it.id+'">เลื่อน</button><button class="btn'+(it.status==='cancel'?' pri':'')+'" data-cx="'+it.id+'">'+(it.status==='cancel'?'คืนนัด':'ยกเลิก')+'</button></div></div></div>';
 }
 function renderList(){
  var d=pd(sel),isT=sel===todayS;
@@ -227,7 +238,7 @@ function renderList(){
  $('dSub').textContent=sel+' ('+day.length+' นัด)';
  $('list').innerHTML=day.length?day.map(card).join(''):'<div class="empty">ยังไม่มีนัดในวันนี้<br>กด “+ เพิ่มนัด” เพื่อบันทึกนัดใหม่</div>';
  var up=items.filter(function(i){return i.date>=todayS&&i.status!=='cancel'}).sort(byTime).slice(0,5);
- $('upc').innerHTML=up.length?up.map(function(i){var x=pd(i.date);return '<button class="btn up" data-d="'+i.date+'"><span class="d">'+x.getDate()+'<small>'+TS[x.getMonth()]+'</small></span><span><b>'+esc(i.company)+'</b><br><span class="sub">'+esc(i.start)+'–'+esc(i.end)+(i.room?' · '+esc(i.room):'')+'</span></span></button>'}).join(''):'<div class="empty">ยังไม่มีนัดที่รออยู่</div>';
+ $('upc').innerHTML=up.length?up.map(function(i){var x=pd(i.date);return '<button class="btn up" data-d="'+i.date+'"><span class="d">'+x.getDate()+'<small>'+TS[x.getMonth()]+'</small></span><span><b>'+esc(i.company)+'</b><br><span class="sub">'+esc(tr(i))+(i.room?' · '+esc(i.room):'')+'</span></span></button>'}).join(''):'<div class="empty">ยังไม่มีนัดที่รออยู่</div>';
 }
 function render(){renderCal();renderList()}
 
@@ -235,7 +246,7 @@ function openForm(id){
  editId=id;var it=items.filter(function(x){return x.id===id})[0];
  $('fTitle').textContent=it?'แก้ไขนัด':'เพิ่มนัด';
  $('fCo').value=it?it.company:'';$('fDate').value=it?it.date:sel;
- $('fS').value=it?it.start:prefs.ds;$('fE').value=it?it.end:prefs.de;
+ $('fS').value=it?it.start:'09:00';$('fE').value=it?it.end:'';
  $('fRoom').value=it?it.room:'';$('fNote').value=it?it.note:'';$('fSt').value=it?it.status:'ok';
  $('fDel').style.display=it?'':'none';$('fDel').textContent='ลบนัด';$('fErr').textContent='';
  $('ovForm').classList.add('show');$('fCo').focus();
@@ -247,15 +258,15 @@ function openMove(id){mvId=id;var it=findIt(id);$('mTitle').textContent='เล�
 function bump(n){var d=pd($('mDate').value||sel);d.setDate(d.getDate()+n);$('mDate').value=f(d)}
 function saveMove(){
  var it=findIt(mvId),v={date:$('mDate').value,start:$('mS').value,end:$('mE').value,room:$('mRoom').value.trim()};
- if(!v.date||!v.start||!v.end){$('mErr').textContent='กรอกวันที่และเวลาให้ครบ';return}
- if(mins(v.end)<=mins(v.start)){$('mErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
+ if(!v.date||!v.start){$('mErr').textContent='กรอกวันที่และเวลาเริ่มให้ครบ';return}
+ if(v.end&&mins(v.end)<=mins(v.start)){$('mErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
  if(it.date!==v.date||it.start!==v.start||it.end!==v.end||it.room!==v.room){it.changes=it.changes||[];if(!it.changes.length)it.changes.push({date:it.date,start:it.start,end:it.end,room:it.room})}
  for(var k in v)it[k]=v[k];it.status='ok';save();sel=v.date;closeAll();render()}
 function toggleCancel(id){var it=findIt(id);it.status=it.status==='cancel'?'ok':'cancel';save();render()}
 function saveForm(){
  var v={company:$('fCo').value.trim(),date:$('fDate').value,start:$('fS').value,end:$('fE').value,room:$('fRoom').value.trim(),note:$('fNote').value.trim(),status:$('fSt').value};
- if(!v.company||!v.date||!v.start||!v.end){$('fErr').textContent='กรอกชื่อบริษัท วันที่ และเวลาให้ครบ';return}
- if(mins(v.end)<=mins(v.start)){$('fErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
+ if(!v.company||!v.date||!v.start){$('fErr').textContent='กรอกชื่อบริษัท วันที่ และเวลาเริ่ม';return}
+ if(v.end&&mins(v.end)<=mins(v.start)){$('fErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
  var it=items.filter(function(x){return x.id===editId})[0];
  if(it){
   if(it.date!==v.date||it.start!==v.start||it.end!==v.end||it.room!==v.room){
@@ -265,7 +276,7 @@ function saveForm(){
  save();sel=v.date;closeAll();render();
 }
 function textExport(){
- return items.slice().sort(byTime).filter(function(i){return i.status!=='cancel'}).map(function(i){return short(i.date)+' '+i.start+'–'+i.end+' '+i.company+(i.room?' ('+i.room+')':'')}).join('\n')||'ยังไม่มีนัด'}
+ return items.slice().sort(byTime).filter(function(i){return i.status!=='cancel'}).map(function(i){return short(i.date)+' '+tr(i)+' '+i.company+(i.room?' ('+i.room+')':'')}).join('\n')||'ยังไม่มีนัด'}
 
 document.addEventListener('click',function(e){
  var t=e.target;
@@ -285,7 +296,8 @@ $('fCancel').onclick=closeAll;$('fSave').onclick=saveForm;
 $('fDel').onclick=function(){
  if($('fDel').textContent!=='กดอีกครั้งเพื่อลบ'){$('fDel').textContent='กดอีกครั้งเพื่อลบ';return}
  items=items.filter(function(x){return x.id!==editId});save();closeAll();render()};
-$('bSet').onclick=function(){$('sBox').value='';$('sMsg').textContent='';renderSettings();$('ovSet').classList.add('show');setSync(syncState)};
+function openSettings(){$('sBox').value='';$('sMsg').textContent='';renderSettings();renderProfile();$('ovSet').classList.add('show');setSync(syncState)}
+$('bSet').onclick=openSettings;$('bWho').onclick=openSettings;
 $('sClose').onclick=closeAll;
 function tryCopy(){try{navigator.clipboard.writeText($('sBox').value).then(function(){$('sMsg').textContent='คัดลอกแล้ว'},function(){$('sMsg').textContent='เลือกข้อความในกล่องแล้วคัดลอกเอง'})}catch(e){$('sMsg').textContent='เลือกข้อความในกล่องแล้วคัดลอกเอง'}}
 $('sTxt').onclick=function(){$('sBox').value=textExport();tryCopy()};
@@ -315,9 +327,9 @@ function drawPage(rows,title,pg,total,fixedH){
   x.strokeStyle='#bbb';x.lineWidth=1.5;x.beginPath();x.moveTo(60,y+84);x.lineTo(DW-60,y+84);x.stroke();
   x.fillStyle=cx?'#888':'#1a1a1a';
   var d=pd(it.date);x.font='500 26px '+FF;x.fillText(d.getDate()+' '+TS[d.getMonth()]+' ('+TD[d.getDay()]+')',80,y+42);
-  x.fillText(it.start+'–'+it.end,270,y+42);
+  x.fillText(tr(it),270,y+42);
   x.font='700 26px '+FF;x.fillText(fit(x,it.company,400),450,y+(ch?30:42));
-  if(ch){var o=it.changes[0];x.fillStyle='#777';x.font='400 20px '+FF;x.fillText(fit(x,'เดิม: '+short(o.date)+' '+o.start+'–'+o.end+(o.room?' · '+o.room:''),400),450,y+62);x.fillStyle=cx?'#888':'#1a1a1a'}
+  if(ch){var o=it.changes[0];x.fillStyle='#777';x.font='400 20px '+FF;x.fillText(fit(x,'เดิม: '+short(o.date)+' '+tr(o)+(o.room?' · '+o.room:''),400),450,y+62);x.fillStyle=cx?'#888':'#1a1a1a'}
   x.font='500 24px '+FF;x.fillText(fit(x,it.room||'-',185),870,y+42);
   var st=cx?'ยกเลิก':ch?'เปลี่ยนแล้ว':it.done?'เข้าแล้ว':'';
   if(st){x.fillStyle=cx?'#d63031':'#1a1a1a';x.font='700 22px '+FF;x.fillText(st,1070,y+42)}
@@ -356,7 +368,7 @@ $('bDl').onclick=function(){var d=pd(sel);$('dTitle2').textContent='ดาวน
 $('dPdf').onclick=function(){doDl('pdf')};$('dPng').onclick=function(){doDl('png')};$('dClose').onclick=closeAll;
 $('ovDl').addEventListener('click',function(e){if(e.target===this)closeAll()});
 var PAL=[['ฟ้า','#a8d8ff','#2f6a9c'],['เหลือง','#ffe66d','#7d6c0d'],['ชมพู','#ff9e9e','#a84c52'],['เขียวมินต์','#9fd8cf','#2f7f76'],['เขียวอ่อน','#c3e0bb','#4a7f45']];
-var PK='cooptalk.prefs',prefs={theme:'auto',accent:0,ds:'09:00',de:'10:30'};
+var PK='cooptalk.prefs',prefs={theme:'auto',accent:0};
 try{var pp=JSON.parse(localStorage.getItem(PK)||'{}');for(var pk in pp)prefs[pk]=pp[pk]}catch(e){}
 function savePrefs(){try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e){}}
 var mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -367,6 +379,21 @@ function applyLook(){
  de.style.setProperty('--blue',isDark()?p[2]:p[1]);
 }
 if(mq.addEventListener)mq.addEventListener('change',function(){applyLook();renderSettings()});
+var profile={name:'',photo:''},gName='';
+function dispName(){return profile.name||gName||'ผู้ใช้'}
+function setAv(el){el.textContent='';if(profile.photo&&profile.photo.indexOf('data:image/')===0){var im=new Image();im.alt='';im.src=profile.photo;el.appendChild(im)}else el.textContent=(Array.from(dispName())[0]||'?').toUpperCase()}
+function renderProfile(){setAv($('avSm'));setAv($('avBig'));$('nmSm').textContent=dispName();if(document.activeElement!==$('pName'))$('pName').value=profile.name||'';$('pName').placeholder=gName||'ใส่ชื่อของคุณ'}
+function saveProfile(){if(window.cloudProfile)window.cloudProfile()}
+$('pName').onchange=function(){profile.name=this.value.trim().slice(0,30);saveProfile();renderProfile()};
+$('pPick').onclick=function(){$('pFile').click()};
+$('pDel').onclick=function(){profile.photo='';saveProfile();renderProfile()};
+$('pFile').onchange=function(){
+ var fl=this.files&&this.files[0];this.value='';if(!fl)return;$('pErr2').textContent='';
+ var rd=new FileReader();rd.onload=function(){var im=new Image();
+  im.onload=function(){var S=256,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);profile.photo=c.toDataURL('image/jpeg',0.85);saveProfile();renderProfile()};
+  im.onerror=function(){$('pErr2').textContent='เปิดรูปนี้ไม่ได้ ลองรูปแบบ JPG หรือ PNG'};im.src=rd.result};
+ rd.readAsDataURL(fl)};
+renderProfile();
 var syncState='connecting',oldAsk=false;
 function setSync(st){
  syncState=st;var off=!navigator.onLine,t,c='';
@@ -384,13 +411,11 @@ function renderSettings(){
  var th=document.querySelectorAll('#segTheme button');
  for(var i=0;i<th.length;i++)th[i].classList.toggle('on',th[i].dataset.th===prefs.theme);
  $('sws').innerHTML=PAL.map(function(p,i){var on=i===prefs.accent;return '<button class="sw'+(on?' on':'')+'" data-ac="'+i+'" style="background:'+(isDark()?p[2]:p[1])+'" aria-label="สีเน้น '+p[0]+'" aria-pressed="'+on+'">'+(on?'✓':'')+'</button>'}).join('');
- $('pS').value=prefs.ds;$('pE').value=prefs.de;$('pErr').textContent='';
+ 
  var n=oldCount();oldAsk=false;$('bOld').textContent='ลบนัดที่ผ่านมาแล้ว';
  $('bOld').style.display=n?'':'none';
  $('oldInfo').textContent=n?'มี '+n+' นัดที่ผ่านมาแล้ว (ก่อนวันนี้) ลบได้เมื่อสิ้นเทอม ควรดาวน์โหลดตารางเก็บไว้ก่อน เพราะลบแล้วย้อนกลับไม่ได้':'ยังไม่มีนัดที่ผ่านมาแล้ว';
 }
-function onDef(){var a=$('pS').value,b=$('pE').value;if(!a||!b)return;if(mins(b)<=mins(a)){$('pErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}$('pErr').textContent='';prefs.ds=a;prefs.de=b;savePrefs()}
-$('pS').onchange=onDef;$('pE').onchange=onDef;
 $('bOld').onclick=function(){
  var n=oldCount();if(!n)return;
  if(!oldAsk){oldAsk=true;$('bOld').textContent='กดอีกครั้งเพื่อลบ '+n+' นัด';return}
@@ -410,14 +435,18 @@ import {initializeFirestore,persistentLocalCache,doc,onSnapshot,setDoc} from "ht
 const firebaseConfig={apiKey:"AIzaSyC5Y-jH79lgxYQbwmK8IP2q-wdOjjj2fBA",authDomain:"cooptalk-d2515.firebaseapp.com",projectId:"cooptalk-d2515",storageBucket:"cooptalk-d2515.firebasestorage.app",messagingSenderId:"959980901033",appId:"1:959980901033:web:4f0eef87766b79d9338fb8"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});
 const g=i=>document.getElementById(i);
-let unsub=null,ref=null;
+let unsub=null,ref=null,unsubP=null,profRef=null;
 window.syncPend=0;
+window.cloudProfile=function(){if(!profRef)return;window.syncPend++;window.setSync('pending');setDoc(profRef,{name:window.profile.name,photo:window.profile.photo,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 window.cloudSave=function(){if(!ref)return;window.syncPend++;window.setSync('pending');setDoc(ref,{items:window.items,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 onAuthStateChanged(auth,function(u){
  if(unsub){unsub();unsub=null}
- if(!u){ref=null;window.items=[];window.render();g('ovLogin').classList.add('show');return}
+ if(unsubP){unsubP();unsubP=null}
+ if(!u){ref=null;profRef=null;window.items=[];window.profile={name:'',photo:''};window.gName='';window.renderProfile();window.render();g('ovLogin').classList.add('show');return}
  g('ovLogin').classList.remove('show');g('sUser').textContent='บัญชี: '+u.email;
  ref=doc(db,'users',u.uid,'app','schedule');
+ profRef=doc(db,'users',u.uid,'app','profile');window.gName=u.displayName||'';window.renderProfile();
+ unsubP=onSnapshot(profRef,function(s){if(s.metadata.hasPendingWrites)return;var d=s.exists()?s.data():{};window.profile={name:d.name||'',photo:d.photo||''};window.renderProfile()},function(){});
  unsub=onSnapshot(ref,function(s){
   if(s.metadata.hasPendingWrites)return;
   if(s.exists()){window.items=s.data().items||[]}
