@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>CoopTalk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&family=Mali:wght@500;700&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -108,18 +108,61 @@ header h1{font-size:19px;white-space:nowrap}
 .sd{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--faint);margin-left:8px;vertical-align:middle}
 .sd.g{background:#2fb344}.sd.y{background:var(--yel)}.sd.r{background:var(--red)}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs .btn{flex:1;font-weight:700}
+.cbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.cbar .month{flex:1;min-width:140px;text-align:center;font-weight:700}
+.cbar .btn.pri{flex:1}
+.sum{background:#ffe66d;color:#1a1a1a;border:2px dashed #1a1a1a;border-radius:10px;padding:5px 10px;font-size:13px;margin-bottom:10px}
+.tw{overflow-x:auto;border:2px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--ink);padding:10px;margin-bottom:12px}
+.tth,.ttr{display:grid}
+.tth div{grid-column:span 2;font-size:11px;font-weight:500;padding:4px 0 4px 4px;border-bottom:2px solid var(--ink);color:var(--mute);border-left:1px solid var(--faint)}
+.tth div:first-child{grid-column:1;border-left:0}
+.ttr{border-bottom:1px solid var(--faint)}
+.ttd{grid-column:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#1a1a1a;margin:4px 4px 4px 0;border:2px solid #1a1a1a;border-radius:10px}
+.tts{border-left:1px dotted var(--faint)}.tts.h{border-left:1px solid var(--faint)}
+.ttc{font:inherit;text-align:left;margin:4px 3px;padding:5px 7px;border:2px solid #1a1a1a;border-radius:10px;font-size:11px;line-height:1.35;overflow:hidden;z-index:1;color:#1a1a1a;cursor:pointer;min-width:0}
+.ttc b{display:block;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.ttc small{display:block;font-size:11px;color:#444}
+.ttne{border-right:3px dashed #1a1a1a}
+.ttlab{border-style:dashed}
+.ttx{opacity:.6;background:#ffd9d9!important}.ttx b,.ttx .on2{text-decoration:line-through}
+.tg2{display:inline-block;font-size:11px;font-weight:500;padding:0 6px;border:1.5px solid #1a1a1a;border-radius:6px;margin:0 4px 2px 0;color:#1a1a1a}
+.o-old{text-decoration:line-through;color:#444}
+.ocard{display:block;width:100%;font:inherit;text-align:left;color:#1a1a1a;border:2px solid #1a1a1a;border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px 14px;margin-bottom:12px;cursor:pointer}
+.ocard .ot{font-weight:700;font-size:14px}.ocard .on2{font-weight:700;font-size:17px;overflow-wrap:anywhere}.ocard .oi{font-size:13px;color:#444}
+.it{width:100%;font-size:14px;border-collapse:collapse;margin:6px 0 4px}.it td{padding:3px 0;vertical-align:top}.it td:first-child{color:var(--mute);width:88px}
+.ck{display:flex;align-items:center;gap:8px}
+#vCl label{font-size:14px}
+.dot.k{background:var(--ink)}
+.tbox{flex:none;width:60px;min-height:46px;border:2px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1a1a;font-size:15px;line-height:1.25}
+.tbox small{font-size:12px;color:#444}
+.tg2{font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px}
+.ttc .tg2{font-size:11px;font-weight:500;padding:0 6px;border-radius:6px}
 #ovLogin{align-items:center;padding:16px}#ovLogin .sheet{border-radius:20px;box-shadow:5px 5px 0 var(--ink);text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><button class="who" id="bWho" aria-label="เปิดโปรไฟล์และการตั้งค่า"><span class="av sm" id="avSm"></span><span class="nm" id="nmSm"></span></button><h1>CoopTalk<i id="syncDot" class="sd" role="img" aria-label="กำลังเชื่อมต่อ…" title="กำลังเชื่อมต่อ…"></i></h1><button class="btn" id="bSet" style="justify-self:end" aria-label="ตั้งค่า">⚙</button></header>
+<div class="tabs"><button class="btn" id="tabCo">นัดหมาย</button><button class="btn" id="tabCl">ตารางเรียน</button></div>
+<div id="vCo">
 <div class="bar"><button class="btn month" id="bMonth"></button><button class="btn" id="bView" aria-label="สลับมุมมองสัปดาห์/เดือน">▦</button><button class="btn" id="bDl" aria-label="ดาวน์โหลดตารางเดือนนี้">⬇</button><button class="btn" id="bToday">วันนี้</button></div>
 <div id="cal"></div>
 <div class="sec"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="btn pri" id="bAdd">+ เพิ่มนัด</button></div>
 <div id="list"></div>
 <div class="sec"><h2>นัดที่กำลังจะมาถึง</h2></div>
 <div id="upc"></div>
+</div>
+<div id="vCl" style="display:none">
+<div class="bar"><button class="btn month" id="cMonth"></button><button class="btn" id="cCalT" aria-label="สลับมุมมองสัปดาห์/เดือน">▦</button><button class="btn" id="cDl" aria-label="ดาวน์โหลดตารางเรียน">⬇</button><button class="btn" id="cToday">วันนี้</button></div>
+<div id="cCal"></div>
+<div class="seg" id="cSeg" style="margin:10px 0 8px"><button data-cv="day">รายวัน</button><button data-cv="table">ตารางสัปดาห์</button></div>
+<div class="seg" id="cMix" style="margin-bottom:12px"><button data-cmx="1">รวมนัดบริษัท</button><button data-cmx="0">เฉพาะตารางเรียน</button></div>
+<div id="cSum"></div>
+<div class="sec"><div><h2 id="cdTitle"></h2><div class="sub" id="cdSub"></div></div><button class="btn pri" id="cAdd">+ เพิ่มวิชา</button></div>
+<div id="cBody"></div><div id="cLeg"></div>
+<div class="sec"><h2>วิชาทั้งหมด</h2></div><div id="cSubs"></div>
+</div>
 </div>
 
 <div class="ov" id="ovForm"><div class="sheet" role="dialog" aria-modal="true">
@@ -129,6 +172,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="row"><div><label for="fS">เริ่ม</label><input id="fS" type="time"></div><div><label for="fE">จบ (ไม่ใส่ก็ได้)</label><input id="fE" type="time"></div></div>
 <label for="fRoom">ห้อง / ตึก</label><input id="fRoom" placeholder="เช่น ห้อง 301 ตึก 9">
 <label for="fNote">ลิงก์ / หมายเหตุ</label><textarea id="fNote" placeholder="เช่น ลิงก์ Zoom หรือสิ่งที่ต้องเตรียม"></textarea>
+<label for="fTy">ประเภท</label><select id="fTy"><option value="co">ฟังบริษัท</option><option value="tr">อบรม</option><option value="ac">กิจกรรม</option><option value="ot">อื่นๆ</option></select>
 <label for="fSt">สถานะ</label><select id="fSt"><option value="ok">ปกติ</option><option value="cancel">ยกเลิก</option></select>
 <div class="err" id="fErr" role="alert"></div>
 <div class="acts"><button class="btn" id="fCancel">ปิด</button><button class="btn del" id="fDel" style="display:none">ลบนัด</button><button class="btn pri" id="fSave">บันทึก</button></div>
@@ -152,6 +196,44 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <label for="mRoom">ห้อง / ตึก</label><input id="mRoom">
 <div class="err" id="mErr" role="alert"></div>
 <div class="acts"><button class="btn" id="mCancel">ปิด</button><button class="btn pri" id="mSave">บันทึกการเลื่อน</button></div>
+</div></div>
+
+<div class="ov" id="ovSub"><div class="sheet" role="dialog" aria-modal="true">
+<h3 id="sbTitle">เพิ่มวิชา</h3>
+<label for="sbName">ชื่อวิชา</label><input id="sbName" placeholder="ต้องใส่อย่างเดียวคือชื่อวิชา">
+<div class="row"><div><label for="sbCode">รหัสวิชา (ไม่ใส่ก็ได้)</label><input id="sbCode"></div><div><label for="sbSec">หมู่เรียน (ไม่ใส่ก็ได้)</label><input id="sbSec"></div></div>
+<label for="sbTch">อาจารย์ (ไม่ใส่ก็ได้)</label><input id="sbTch">
+<label>สีของวิชา</label><div class="sws" id="sbCol"></div>
+<label>คาบเรียน (ไม่ใส่ก็ได้)</label><div id="sbSess"></div>
+<button class="btn" id="sbAddS">+ เพิ่มคาบ</button>
+<div class="sub" style="margin-top:6px">คาบที่ไม่ใส่เวลาเริ่มจะไม่ถูกบันทึก</div>
+<label for="sbNote">หมายเหตุ (ไม่ใส่ก็ได้)</label><textarea id="sbNote"></textarea>
+<div class="err" id="sbErr" role="alert"></div>
+<div class="acts"><button class="btn" id="sbClose">ปิด</button><button class="btn del" id="sbDel" style="display:none">ลบวิชา</button><button class="btn pri" id="sbSave">บันทึก</button></div>
+</div></div>
+
+<div class="ov" id="ovOcc"><div class="sheet" role="dialog" aria-modal="true">
+<h3 id="oTitle"></h3><div id="oTags"></div><div id="oInfo"></div>
+<div class="acts" id="oActs"></div>
+<div id="oForm" style="display:none"><h3 id="oFTitle"></h3>
+<div class="qs"><button class="btn" data-q="1">+1 วัน</button><button class="btn" data-q="7">+1 สัปดาห์</button><button class="btn" data-q="room">เปลี่ยนห้อง</button></div>
+<label for="oDate">วันที่</label><input id="oDate" type="date">
+<div class="row"><div><label for="oS">เริ่ม</label><input id="oS" type="time"></div><div><label for="oE">จบ (ไม่ใส่ก็ได้)</label><input id="oE" type="time"></div></div>
+<label for="oRoom">ห้อง / ตึก</label><input id="oRoom">
+<label class="ck"><input type="checkbox" id="oOn" style="width:auto;min-height:20px"> เรียนออนไลน์ครั้งนี้</label>
+<div class="err" id="oErr" role="alert"></div>
+<div class="acts"><button class="btn" id="oBack">ย้อนกลับ</button><button class="btn pri" id="oSave">บันทึก</button></div></div>
+<div class="acts"><button class="btn" id="oClose">ปิด</button></div>
+</div></div>
+
+<div class="ov" id="ovDlC"><div class="sheet" role="dialog" aria-modal="true">
+<h3>ดาวน์โหลดตารางเรียน</h3>
+<div class="seg" id="dcSeg"><button data-dc="week" class="on">สัปดาห์นี้ (รวมนัดและที่เลื่อน)</button><button data-dc="term">ตารางถาวร</button></div>
+<div class="sub" style="margin-top:8px">ตารางถาวร = ตารางประจำทุกสัปดาห์ ไม่รวมนัดบริษัท และไม่รวมที่เลื่อน/ยกเลิก</div>
+<div class="sub" style="margin:8px 0">ไฟล์สไตล์น่ารัก มีสัญลักษณ์ รายการเปลี่ยนแปลง และรายชื่อวิชาแนบท้าย</div>
+<div class="acts"><button class="btn pri" id="dcPdf">ไฟล์ PDF</button><button class="btn pri" id="dcPng">ไฟล์ภาพ (PNG)</button></div>
+<div class="sub" id="dcMsg" style="margin-top:8px" role="status"></div>
+<div class="acts"><button class="btn" id="dcClose">ปิด</button></div>
 </div></div>
 
 <div class="page" id="ovSet" role="dialog" aria-modal="true" aria-label="การตั้งค่า">
@@ -221,7 +303,7 @@ function renderCal(){
  $('cal').innerHTML=h;
 }
 function card(it){
- var tags='';
+ var tags='';if(it.type&&it.type!=='co')tags+='<span class="tag gray">'+TYN[it.type]+'</span>';
  if(it.status==='cancel')tags+='<span class="tag red">ยกเลิก</span>';
  if(it.changes&&it.changes.length&&it.status!=='cancel')tags+='<span class="tag">เปลี่ยนแล้ว</span>';
  if(clash(it))tags+='<span class="tag red">เวลาชน</span>';
@@ -240,18 +322,18 @@ function renderList(){
  var up=items.filter(function(i){return i.date>=todayS&&i.status!=='cancel'}).sort(byTime).slice(0,5);
  $('upc').innerHTML=up.length?up.map(function(i){var x=pd(i.date);return '<button class="btn up" data-d="'+i.date+'"><span class="d">'+x.getDate()+'<small>'+TS[x.getMonth()]+'</small></span><span><b>'+esc(i.company)+'</b><br><span class="sub">'+esc(tr(i))+(i.room?' · '+esc(i.room):'')+'</span></span></button>'}).join(''):'<div class="empty">ยังไม่มีนัดที่รออยู่</div>';
 }
-function render(){renderCal();renderList()}
+function render(){renderCal();renderList();if(window.renderClasses&&prefs.tab==='cl')renderClasses()}
 
 function openForm(id){
  editId=id;var it=items.filter(function(x){return x.id===id})[0];
  $('fTitle').textContent=it?'แก้ไขนัด':'เพิ่มนัด';
  $('fCo').value=it?it.company:'';$('fDate').value=it?it.date:sel;
  $('fS').value=it?it.start:'09:00';$('fE').value=it?it.end:'';
- $('fRoom').value=it?it.room:'';$('fNote').value=it?it.note:'';$('fSt').value=it?it.status:'ok';
+ $('fRoom').value=it?it.room:'';$('fNote').value=it?it.note:'';$('fSt').value=it?it.status:'ok';$('fTy').value=it?(it.type||'co'):'co';
  $('fDel').style.display=it?'':'none';$('fDel').textContent='ลบนัด';$('fErr').textContent='';
  $('ovForm').classList.add('show');$('fCo').focus();
 }
-function closeAll(){$('ovForm').classList.remove('show');$('ovSet').classList.remove('show');$('ovMove').classList.remove('show');$('ovDl').classList.remove('show')}
+function closeAll(){$('ovForm').classList.remove('show');$('ovSet').classList.remove('show');$('ovMove').classList.remove('show');$('ovDl').classList.remove('show');['ovOcc','ovSub','ovDlC'].forEach(function(i){$(i).classList.remove('show')})}
 var mvId=null;
 function findIt(id){return items.filter(function(x){return x.id===id})[0]}
 function openMove(id){mvId=id;var it=findIt(id);$('mTitle').textContent='เลื่อนนัด: '+it.company;$('mDate').value=it.date;$('mS').value=it.start;$('mE').value=it.end;$('mRoom').value=it.room;$('mErr').textContent='';$('ovMove').classList.add('show');$('mDate').focus()}
@@ -264,7 +346,7 @@ function saveMove(){
  for(var k in v)it[k]=v[k];it.status='ok';save();sel=v.date;closeAll();render()}
 function toggleCancel(id){var it=findIt(id);it.status=it.status==='cancel'?'ok':'cancel';save();render()}
 function saveForm(){
- var v={company:$('fCo').value.trim(),date:$('fDate').value,start:$('fS').value,end:$('fE').value,room:$('fRoom').value.trim(),note:$('fNote').value.trim(),status:$('fSt').value};
+ var v={company:$('fCo').value.trim(),date:$('fDate').value,start:$('fS').value,end:$('fE').value,room:$('fRoom').value.trim(),note:$('fNote').value.trim(),status:$('fSt').value,type:$('fTy').value};
  if(!v.company||!v.date||!v.start){$('fErr').textContent='กรอกชื่อบริษัท วันที่ และเวลาเริ่ม';return}
  if(v.end&&mins(v.end)<=mins(v.start)){$('fErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
  var it=items.filter(function(x){return x.id===editId})[0];
@@ -286,7 +368,7 @@ document.addEventListener('click',function(e){
  var w=t.closest('[data-w]');if(w){var d=pd(sel);d.setDate(d.getDate()+ +w.dataset.w);sel=f(d);render();return}
  var m=t.closest('[data-m]');if(m){var d2=pd(sel);d2.setDate(1);d2.setMonth(d2.getMonth()+ +m.dataset.m);sel=f(d2);render();return}
  var dd=t.closest('[data-d]');if(dd){sel=dd.dataset.d;render();return}
- var cd=t.closest('.card');if(cd){openForm(cd.dataset.id)}
+ var cd=t.closest('.card');if(cd&&cd.dataset.id){openForm(cd.dataset.id)}
 });
 $('bView').onclick=function(){mview=!mview;renderCal()};
 $('bMonth').onclick=function(){mview=!mview;renderCal()};
@@ -337,7 +419,7 @@ function drawPage(rows,title,pg,total,fixedH){
  if(!rows.length){x.fillStyle='#777';x.font='400 24px '+FF;x.fillText('ไม่มีนัดในเดือนนี้',80,276)}
  return c}
 function jpgBytes(c){var s=atob(c.toDataURL('image/jpeg',0.92).split(',')[1]),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
-function buildPdf(cs){
+function buildPdf(cs,PW,PH){PW=PW||595;PH=PH||842;
  var parts=[],off=0,xr=[],N=cs.length,i,k;
  function push(d){if(typeof d==='string'){var a=new Uint8Array(d.length);for(var j=0;j<d.length;j++)a[j]=d.charCodeAt(j)&255;d=a}parts.push(d);off+=d.length}
  push('%PDF-1.4'+NL);
@@ -345,8 +427,8 @@ function buildPdf(cs){
  var kids=[];for(i=0;i<N;i++)kids.push((3+3*i)+' 0 R');
  xr[2]=off;push('2 0 obj'+NL+'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>'+NL+'endobj'+NL);
  for(i=0;i<N;i++){
-  var p=3+3*i,jb=jpgBytes(cs[i]),ct='q 595 0 0 842 0 0 cm /Im0 Do Q';
-  xr[p]=off;push(p+' 0 obj'+NL+'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>'+NL+'endobj'+NL);
+  var p=3+3*i,jb=jpgBytes(cs[i]),ct='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+  xr[p]=off;push(p+' 0 obj'+NL+'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>'+NL+'endobj'+NL);
   xr[p+1]=off;push((p+1)+' 0 obj'+NL+'<< /Length '+ct.length+' >>'+NL+'stream'+NL+ct+NL+'endstream'+NL+'endobj'+NL);
   xr[p+2]=off;push((p+2)+' 0 obj'+NL+'<< /Type /XObject /Subtype /Image /Width '+cs[i].width+' /Height '+cs[i].height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jb.length+' >>'+NL+'stream'+NL);push(jb);push(NL+'endstream'+NL+'endobj'+NL)}
  var total=3+3*N,xo=off;
@@ -426,6 +508,400 @@ applyLook();
 $('mP1').onclick=function(){bump(1)};$('mP7').onclick=function(){bump(7)};$('mRm').onclick=function(){$('mRoom').focus();$('mRoom').select()};
 $('mCancel').onclick=closeAll;$('mSave').onclick=saveMove;
 $('ovMove').addEventListener('click',function(e){if(e.target===this)closeAll()});
+/*CL1*/
+var classes={subjects:[],ov:[]},occMap={},csel=todayS,curOcc=null,occMode='';
+var CCOL=['#ffd6d6','#cfe6ff','#d4efd0','#ffe0c2','#e6d9ff','#fff1a8','#c9f0ec','#ffd3ec'];
+var DAYN=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'],DAYS=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];
+var DAYC=['#fff3b0','#ffd6e0','#d6f2d0','#ffd9b3','#cfe3ff','#e6d9ff','#ffd0d0'];
+var TYN={co:'ฟังบริษัท',tr:'อบรม',ac:'กิจกรรม',ot:'อื่นๆ'};
+function dayIdx(d){return(pd(d).getDay()+6)%7}
+function wk(d){var s=sow(pd(d)),a=[];for(var i=0;i<7;i++){var x=new Date(s);x.setDate(s.getDate()+i);a.push(f(x))}return a}
+function nid(){return 'c'+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
+function subjOf(id){for(var i=0;i<classes.subjects.length;i++)if(classes.subjects[i].id===id)return classes.subjects[i]}
+function sessOf(sb,id){var a=(sb&&sb.sessions)||[];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i]}
+function mkOcc(sb,se,d,s,e,r){return{kind:'class',subj:sb,sess:se,date:d,start:s,end:e||'',room:r||'',type:(se&&se.type)||'lec',name:sb.name,code:sb.code||'',teacher:sb.teacher||'',color:sb.color||CCOL[0]}}
+function findOv(sid,d){for(var i=0;i<classes.ov.length;i++){var o=classes.ov[i];if(o.kind!=='extra'&&o.sess===sid&&o.date===d)return o}}
+function sameBase(ov,se){return (ov.ndate||ov.date)===ov.date&&ov.nstart===se.start&&(ov.nend||'')===(se.end||'')&&(ov.nroom||'')===(se.room||'')&&!ov.nonline}
+function getOcc(dates,withOv){
+ var out=[],inW=function(d){return dates.indexOf(d)>-1};
+ classes.subjects.forEach(function(sb){(sb.sessions||[]).forEach(function(se){dates.forEach(function(d){
+  if(dayIdx(d)!==se.day)return;
+  var base=mkOcc(sb,se,d,se.start,se.end,se.room),o=withOv?findOv(se.id,d):null;
+  if(!o){out.push(base);return}
+  if(o.kind==='cancel'){base.cancelled=true;base.ov=o;out.push(base);return}
+  var nd=o.ndate||d;
+  if(nd!==d){if(!inW(nd)){base.cancelled=true;base.movedTo=nd;base.ov=o;out.push(base)}return}
+  var oc=mkOcc(sb,se,d,o.nstart,o.nend,o.nroom);oc.changed=true;oc.online=!!o.nonline;oc.old={date:d,start:se.start,end:se.end,room:se.room};oc.ov=o;out.push(oc);
+ })})});
+ if(!withOv)return out;
+ classes.ov.forEach(function(o){
+  var sb=subjOf(o.subj);if(!sb)return;
+  if(o.kind==='change'&&o.ndate&&o.ndate!==o.date&&inW(o.ndate)){var se=sessOf(sb,o.sess);if(!se)return;var oc=mkOcc(sb,se,o.ndate,o.nstart,o.nend,o.nroom);oc.changed=true;oc.online=!!o.nonline;oc.old={date:o.date,start:se.start,end:se.end,room:se.room};oc.ov=o;out.push(oc)}
+  if(o.kind==='extra'&&inW(o.date)){var ex=mkOcc(sb,{type:o.type||'lec'},o.date,o.start,o.end,o.room);ex.extra=true;ex.changed=true;ex.online=!!o.nonline;ex.ov=o;out.push(ex)}
+ });
+ return out}
+function talkOcc(dates){return items.filter(function(i){return dates.indexOf(i.date)>-1}).map(function(i){var ch=i.changes&&i.changes.length;return{kind:'talk',talk:i,date:i.date,start:i.start,end:i.end||'',room:i.room||'',type:'talk',name:i.company,code:'',teacher:'',color:'#fff6c9',cancelled:i.status==='cancel',changed:!!ch&&i.status!=='cancel',old:ch?i.changes[0]:null}})}
+function emo(o){return o.end?mins(o.end):mins(o.start)+1}
+function markClash(oc){var n=0;for(var i=0;i<oc.length;i++)for(var j=i+1;j<oc.length;j++){var a=oc[i],b=oc[j];if(a.cancelled||b.cancelled||a.date!==b.date)continue;if(mins(a.start)<emo(b)&&mins(b.start)<emo(a)){a.clash=b.clash=true;n++}}return n}
+function layoutDay(list){
+ list.sort(function(a,b){return mins(a.start)-mins(b.start)||(a.name<b.name?-1:1)});
+ list.forEach(function(o,i){var s=mins(o.start),e=o.end?mins(o.end):s+90;
+  if(!o.end){for(var j=i+1;j<list.length;j++){var ns=mins(list[j].start);if(ns>s){e=Math.min(e,ns);break}}if(e-s<30)e=s+30}
+  o.vs=s;o.ve=e});
+ var lanes=[];list.forEach(function(o){var L=0;while(lanes[L]!==undefined&&lanes[L]>o.vs)L++;lanes[L]=o.ve;o.lane=L});
+ return lanes.length||1}
+function layoutAll(oc,dates){
+ var by={},days=[],lo=480,hi=960;
+ oc.forEach(function(o){(by[o.date]=by[o.date]||[]).push(o)});
+ dates.forEach(function(d,i){var l=by[d]||[];if(i>4&&!l.length)return;var L=layoutDay(l);days.push({i:i,date:d,lanes:L,list:l});l.forEach(function(o){lo=Math.min(lo,Math.floor(o.vs/60)*60);hi=Math.max(hi,Math.ceil(o.ve/60)*60)})});
+ lo=Math.max(0,lo);hi=Math.min(1440,hi);
+ return{days:days,lo:lo,hi:hi,cols:(hi-lo)/30}}
+function tagList(o){var t=[];
+ if(o.kind==='talk')t.push({t:TYN[o.talk.type||'co'],c:'#ffe66d'});
+ if(o.type==='lab')t.push({t:'Lab',c:'#ffffff'});
+ if(o.extra)t.push({t:'ชดเชย',c:'#ffe66d'});else if(o.changed)t.push({t:'เปลี่ยน',c:'#ffe66d'});
+ if(o.cancelled)t.push({t:o.movedTo?'เลื่อนไป '+short(o.movedTo):'ยกเลิก',c:'#ff9e9e'});
+ if(o.online)t.push({t:'ออนไลน์',c:'#cfe6ff'});
+ if(o.clash)t.push({t:'ชน',c:'#ff9e9e'});
+ return t}
+function legendLines(oc){var L=[],h=function(fn){return oc.some(fn)};
+ if(h(function(o){return !o.end&&!o.cancelled}))L.push('เส้นประที่ขอบขวา = ไม่ได้ระบุเวลาจบ (ประมาณ 1.5 ชั่วโมง)');
+ if(h(function(o){return o.type==='lab'}))L.push('ขอบประ + ป้าย Lab = คาบปฏิบัติการ');
+ if(h(function(o){return o.kind==='talk'}))L.push('พื้นเหลืองขอบประ = ฟังบริษัท / อบรม / กิจกรรม');
+ if(h(function(o){return o.changed}))L.push('ป้ายเหลือง เปลี่ยน / ชดเชย = ต่างจากตารางปกติ (ค่าเดิมขีดฆ่า)');
+ if(h(function(o){return o.cancelled}))L.push('สีแดงจาง = ยกเลิก หรือเลื่อนไปสัปดาห์อื่น');
+ if(h(function(o){return o.online}))L.push('ป้ายออนไลน์ = เรียนออนไลน์ครั้งนี้');
+ if(h(function(o){return o.clash}))L.push('ป้ายชน = เวลาชนกับอีกรายการ');
+ return L}
+function odesc(o){return DAYS[dayIdx(o.date)]+' '+short(o.date)+' '+(o.end?o.start+'–'+o.end:'เริ่ม '+o.start)+(o.online?' ออนไลน์':'')+(o.room?' ห้อง '+o.room:'')}
+function changesList(oc){var L=[];oc.forEach(function(o){
+ if(o.cancelled&&o.movedTo)L.push(o.name+': เลื่อนไป '+short(o.movedTo)+' (เดิม '+DAYS[dayIdx(o.date)]+' '+short(o.date)+')');
+ else if(o.cancelled)L.push(o.name+': ยกเลิก '+DAYS[dayIdx(o.date)]+' '+short(o.date));
+ else if(o.extra)L.push(o.name+': คาบชดเชย '+odesc(o));
+ else if(o.changed&&o.old)L.push(o.name+': '+odesc(o.old)+' → '+odesc(o))});
+ return L}
+function weekLabel(dates){var a=pd(dates[0]),b=pd(dates[6]);return a.getDate()+(a.getMonth()===b.getMonth()?'':' '+TS[a.getMonth()])+'–'+b.getDate()+' '+TS[b.getMonth()]+' '+(b.getFullYear()+543)}
+function dfull(d){var x=pd(d);return 'วัน'+DAYN[dayIdx(d)]+' '+x.getDate()+' '+TS[x.getMonth()]+' '+(x.getFullYear()+543)}
+/*CL1END*/
+
+/*CL2*/
+prefs.tab=prefs.tab||'co';prefs.cview=prefs.cview||(window.innerWidth<640?'day':'table');prefs.cmv=!!prefs.cmv;if(prefs.cmix===undefined)prefs.cmix=true;
+function tagsH(o){return tagList(o).map(function(t){return '<span class="tg2" style="background:'+t.c+'">'+esc(t.t)+'</span>'}).join('')}
+function roomH(o){return (o.room?esc(o.room):'')+((o.old&&o.old.room&&o.old.room!==o.room)?' <span class="o-old">'+esc(o.old.room)+'</span>':'')}
+function cellHtml(o,a,b){
+ var cls='ttc'+(!o.end&&!o.cancelled?' ttne':'')+((o.type==='lab'||o.kind==='talk')?' ttlab':'')+(o.cancelled?' ttx':'');
+ var r=roomH(o);
+ return '<button class="'+cls+'" data-occ="'+o.k+'" style="grid-column:'+a+'/span '+b+';grid-row:'+(o.lane+1)+';background:'+o.color+'">'+tagsH(o)+(o.code?'<small>'+esc(o.code)+'</small>':'')+'<b>'+esc(o.name)+'</b>'+(r?'<small>'+r+'</small>':'')+'</button>'}
+function ttHtml(lay){
+ var cols=lay.cols,tpl='54px repeat('+cols+',minmax(0,1fr))';
+ var h='<div class="tw"><div class="tt" style="min-width:'+Math.max(660,54+cols*40)+'px"><div class="tth" style="grid-template-columns:'+tpl+'"><div></div>';
+ for(var m=lay.lo;m<lay.hi;m+=60)h+='<div>'+p2(m/60)+':00</div>';
+ h+='</div>';
+ lay.days.forEach(function(dy){
+  var L=dy.lanes;
+  h+='<div class="ttr" style="grid-template-columns:'+tpl+';grid-template-rows:repeat('+L+',minmax(86px,auto))"><div class="ttd" style="grid-row:1/span '+L+';background:'+DAYC[dy.i]+'">'+DAYN[dy.i]+'</div>';
+  for(var c=2;c<=cols+1;c++)h+='<i class="tts'+(c%2===0?' h':'')+'" style="grid-column:'+c+';grid-row:1/span '+L+'"></i>';
+  dy.list.forEach(function(o){var a=2+Math.round((o.vs-lay.lo)/30),b=Math.max(1,Math.round((o.ve-o.vs)/30));h+=cellHtml(o,a,b)});
+  h+='</div>'});
+ return h+'</div></div>'}
+function cardHtml(o){
+ var t=o.end?o.start+'–'+o.end:'เริ่ม '+o.start,sub=[];
+ if(o.code)sub.push(esc(o.code));if(o.teacher)sub.push(esc(o.teacher));
+ if(o.kind==='class'&&o.subj.section)sub.push('หมู่ '+esc(o.subj.section));
+ var r=roomH(o);
+ return '<button class="ocard'+(o.cancelled?' ttx':'')+((o.type==='lab'||o.kind==='talk')?' ttlab':'')+'" data-occ="'+o.k+'" style="background:'+o.color+'"><div class="ot">'+t+'</div><div class="on2">'+esc(o.name)+'</div><div class="tags">'+tagsH(o)+'</div>'+(sub.length?'<div class="oi">'+sub.join(' · ')+'</div>':'')+(r?'<div class="oi">'+r+'</div>':'')+'</button>'}
+function cEvents(dates){var oc=getOcc(dates,true);if(prefs.cmix)oc=oc.concat(talkOcc(dates));return oc}
+function renderCCal(){
+ var d=pd(csel),h='',ev={},dates;
+ $('cMonth').textContent=TM[d.getMonth()]+' '+(d.getFullYear()+543);
+ $('cCalT').className='btn'+(prefs.cmv?' on':'');
+ if(!prefs.cmv){
+  dates=wk(csel);cEvents(dates).forEach(function(o){if(!o.cancelled)ev[o.date]=1});
+  h='<div class="navs"><button class="btn" data-cw="-7" aria-label="สัปดาห์ก่อน">‹</button><span class="sub">สัปดาห์ '+weekLabel(dates)+'</span><button class="btn" data-cw="7" aria-label="สัปดาห์ถัดไป">›</button></div><div class="week">';
+  dates.forEach(function(k){var x=pd(k);h+='<button class="day'+(k===csel?' sel':'')+(k===todayS?' today':'')+'" data-cd="'+k+'"><small>'+TD[x.getDay()]+'</small><span>'+x.getDate()+'</span>'+(ev[k]?'<i class="dot k"></i>':'')+'</button>'});
+  h+='</div>';
+ }else{
+  var y=d.getFullYear(),m=d.getMonth(),st=sow(new Date(y,m,1));dates=[];
+  for(var j=0;j<42;j++){var c=new Date(st);c.setDate(st.getDate()+j);dates.push(f(c))}
+  cEvents(dates).forEach(function(o){if(!o.cancelled)ev[o.date]=1});
+  h='<div class="panel"><div class="navs"><button class="btn" data-cm="-1" aria-label="เดือนก่อน">‹</button><b>'+TM[m]+' '+(y+543)+'</b><button class="btn" data-cm="1" aria-label="เดือนถัดไป">›</button></div><div class="mgrid">';
+  ['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'].forEach(function(w){h+='<div class="wd">'+w+'</div>'});
+  dates.forEach(function(k){var x=pd(k);h+='<button class="cell'+(k===csel?' sel':'')+(k===todayS?' today':'')+(x.getMonth()!==m?' out':'')+'" data-cd="'+k+'"><span>'+x.getDate()+'</span>'+(ev[k]?'<i class="dot k"></i>':'')+'</button>'});
+  h+='</div></div>';
+ }
+ $('cCal').innerHTML=h}
+function dcardHtml(o){
+ var sub=[],meta=[];
+ if(o.code)sub.push(esc(o.code));if(o.teacher)sub.push(esc(o.teacher));if(o.kind==='class'&&o.subj.section)sub.push('หมู่ '+esc(o.subj.section));
+ var r=roomH(o);if(sub.length)meta.push(sub.join(' · '));if(r)meta.push(r);
+ var old=o.old?'<div class="old">เดิม: '+short(o.old.date)+' '+esc(tr(o.old))+(o.old.room?' · '+esc(o.old.room):'')+'</div>':'';
+ var nt=o.kind==='class'?o.subj.note:o.talk.note,note=nt?(/^https?:\/\//.test(nt)?'<div class="note"><a href="'+esc(nt)+'" target="_blank" rel="noopener">'+esc(nt)+'</a></div>':'<div class="note">'+esc(nt)+'</div>'):'';
+ var bt;
+ if(o.kind==='talk')bt=[['qm','เลื่อน',''],['qc',o.cancelled?'คืนนัด':'ยกเลิก',o.cancelled?' pri':'']];
+ else if(o.extra)bt=[['qm','แก้ไข',''],['qc','ลบ','']];
+ else if(o.cancelled)bt=[['qc','คืนค่าเดิม',' pri']];
+ else bt=[['qm','เลื่อน',''],['qc','ยกเลิก','']];
+ return '<div class="card'+(o.cancelled?' cancel':'')+'" data-occ="'+o.k+'"><div class="tbox" style="background:'+o.color+'"><b>'+esc(o.start)+'</b>'+(o.end?'<small>'+esc(o.end)+'</small>':'')+'</div><div class="mid"><div class="ttl">'+esc(o.name)+'</div><div class="tags">'+tagsH(o)+'</div>'+meta.map(function(t){return '<div class="meta">'+t+'</div>'}).join('')+old+note+'<div class="qa">'+bt.map(function(x){return '<button class="btn'+x[2]+'" data-'+x[0]+'="'+o.k+'">'+x[1]+'</button>'}).join('')+'</div></div></div>'}
+function renderClasses(){
+ if(!$('vCl')||prefs.tab!=='cl')return;
+ renderCCal();
+ var dates=wk(csel),oc=getOcc(dates,true);if(prefs.cmix)oc=oc.concat(talkOcc(dates));
+ var nclash=markClash(oc),lay=layoutAll(oc,dates);
+ occMap={};oc.forEach(function(o,i){o.k='o'+i;occMap[o.k]=o});
+ document.querySelectorAll('#cSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.cv===prefs.cview)});
+ document.querySelectorAll('#cMix button').forEach(function(b){b.classList.toggle('on',(b.dataset.cmx==='1')===!!prefs.cmix)});
+ var sm='',chg=changesList(oc).length,unt=classes.subjects.filter(function(sb){return !(sb.sessions||[]).length});
+ if(chg)sm+='<div class="sum">สัปดาห์นี้มีการเปลี่ยนแปลง '+chg+' รายการ</div>';
+ if(nclash)sm+='<div class="sum" style="background:#ff9e9e">เวลาชนกัน '+nclash+' คู่ ดูป้าย “ชน”</div>';
+ if(unt.length)sm+='<div class="sum" style="background:var(--faint);color:var(--ink)">ยังไม่ระบุเวลา: '+unt.map(function(s){return esc(s.name)}).join(', ')+'</div>';
+ $('cSum').innerHTML=sm;
+ var lg=[];
+ if(prefs.cview==='day'){
+  var dl=oc.filter(function(o){return o.date===csel}).sort(function(a,b){return mins(a.start)-mins(b.start)});
+  $('cdTitle').textContent=csel===todayS?'เรียนวันนี้':'เรียนวันที่ '+short(csel);
+  $('cdSub').textContent=csel+' ('+dl.length+' รายการ)';
+  $('cBody').innerHTML=dl.length?dl.map(dcardHtml).join(''):'<div class="empty">ไม่มีเรียน'+(prefs.cmix?'หรือนัด':'')+'ในวันนี้</div>';
+ }else{
+  $('cdTitle').textContent='ตารางสัปดาห์';
+  $('cdSub').textContent=weekLabel(dates)+' ('+oc.length+' รายการ)';
+  $('cBody').innerHTML=classes.subjects.length||oc.length?ttHtml(lay):'<div class="empty">ยังไม่มีวิชาในตาราง<br>กด “+ เพิ่มวิชา” เพื่อเริ่มสร้างตารางเรียน</div>';
+  lg=legendLines(oc);
+ }
+ $('cLeg').innerHTML=lg.length?'<div class="box" style="margin-bottom:6px"><div class="sub" style="font-weight:700;margin-bottom:4px">สัญลักษณ์ในตาราง</div>'+lg.map(function(t){return '<div class="sub">• '+esc(t)+'</div>'}).join('')+'</div>':'';
+ $('cSubs').innerHTML=classes.subjects.map(function(sb){
+  var ss=(sb.sessions||[]).map(function(se){return (se.type==='lab'?'Lab':'บรรยาย')+' '+DAYS[se.day]+' '+esc(tr(se))+(se.room?' · '+esc(se.room):'')}).join('<br>');
+  var meta=[];if(sb.teacher)meta.push(esc(sb.teacher));if(sb.section)meta.push('หมู่ '+esc(sb.section));
+  return '<div class="box" style="margin-bottom:12px;border-left:14px solid '+sb.color+'"><div style="font-weight:700">'+(sb.code?esc(sb.code)+' ':'')+esc(sb.name)+'</div>'+(meta.length?'<div class="sub">'+meta.join(' · ')+'</div>':'')+'<div class="sub" style="margin-top:4px">'+(ss||'ยังไม่ระบุเวลา')+'</div>'+(sb.note?'<div class="sub">'+esc(sb.note)+'</div>':'')+'<div class="acts"><button class="btn" data-sedit="'+sb.id+'">แก้ไข</button><button class="btn" data-sextra="'+sb.id+'">+ คาบชดเชย</button></div></div>'}).join('');
+}
+function saveClasses(){if(window.cloudClasses)window.cloudClasses();renderClasses()}
+function setTab(t){prefs.tab=t;savePrefs();$('vCo').style.display=t==='co'?'':'none';$('vCl').style.display=t==='cl'?'':'none';$('tabCo').classList.toggle('on',t==='co');$('tabCl').classList.toggle('on',t==='cl');if(t==='cl')renderClasses()}
+$('tabCo').onclick=function(){setTab('co')};$('tabCl').onclick=function(){setTab('cl')};
+
+/* ---- subject form ---- */
+var sbEdit=null,sbSess=[],sbColor=CCOL[0];
+function renderSbCol(){$('sbCol').innerHTML=CCOL.map(function(c){var on=c===sbColor;return '<button class="sw'+(on?' on':'')+'" data-sc="'+c+'" style="background:'+c+'" aria-label="เลือกสีวิชา" aria-pressed="'+on+'">'+(on?'✓':'')+'</button>'}).join('')}
+function renderSess(){$('sbSess').innerHTML=sbSess.map(function(se){return '<div class="box" style="margin-bottom:10px" data-sid="'+se.id+'"><div class="row"><select class="sT" aria-label="ประเภทคาบ"><option value="lec"'+(se.type!=='lab'?' selected':'')+'>บรรยาย</option><option value="lab"'+(se.type==='lab'?' selected':'')+'>Lab</option></select><select class="sD" aria-label="วัน">'+DAYN.map(function(n,k){return '<option value="'+k+'"'+(se.day===k?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div><div class="row"><label>เริ่ม<input class="sS" type="time" value="'+(se.start||'')+'"></label><label>จบ (ไม่ใส่ก็ได้)<input class="sE" type="time" value="'+(se.end||'')+'"></label></div><label>ห้อง / ตึก<input class="sR" value="'+esc(se.room||'')+'"></label><div class="acts"><button class="btn del sX">ลบคาบนี้</button></div></div>'}).join('')}
+function readSess(){var a=[];document.querySelectorAll('#sbSess [data-sid]').forEach(function(r){a.push({id:r.dataset.sid,type:r.querySelector('.sT').value,day:+r.querySelector('.sD').value,start:r.querySelector('.sS').value,end:r.querySelector('.sE').value,room:r.querySelector('.sR').value.trim()})});return a}
+function openSub(id){
+ sbEdit=id?subjOf(id):null;var sb=sbEdit||{};
+ $('sbTitle').textContent=sbEdit?'แก้ไขวิชา':'เพิ่มวิชา';
+ $('sbName').value=sb.name||'';$('sbCode').value=sb.code||'';$('sbSec').value=sb.section||'';$('sbTch').value=sb.teacher||'';$('sbNote').value=sb.note||'';
+ sbColor=sb.color||CCOL[classes.subjects.length%CCOL.length];
+ sbSess=JSON.parse(JSON.stringify(sb.sessions||[]));
+ renderSbCol();renderSess();
+ $('sbDel').style.display=sbEdit?'':'none';$('sbDel').textContent='ลบวิชา';$('sbErr').textContent='';
+ closeAll();$('ovSub').classList.add('show');$('sbName').focus()}
+function saveSub(){
+ var name=$('sbName').value.trim();if(!name){$('sbErr').textContent='ใส่ชื่อวิชาก่อน';return}
+ var ses=readSess().filter(function(s){return s.start});
+ for(var i=0;i<ses.length;i++)if(ses[i].end&&mins(ses[i].end)<=mins(ses[i].start)){$('sbErr').textContent='เวลาจบต้องหลังเวลาเริ่ม (คาบที่ '+(i+1)+')';return}
+ var sb=sbEdit||{id:nid()};
+ sb.name=name;sb.code=$('sbCode').value.trim();sb.section=$('sbSec').value.trim();sb.teacher=$('sbTch').value.trim();sb.note=$('sbNote').value.trim();sb.color=sbColor;sb.sessions=ses;
+ if(!sbEdit)classes.subjects.push(sb);
+ var ids={};ses.forEach(function(s){ids[s.id]=1});
+ classes.ov=classes.ov.filter(function(o){return o.subj!==sb.id||o.kind==='extra'||ids[o.sess]});
+ saveClasses();closeAll()}
+$('ovSub').addEventListener('click',function(e){
+ var t=e.target,b;
+ if(t===this){closeAll();return}
+ if(b=t.closest('[data-sc]')){sbColor=b.dataset.sc;renderSbCol();return}
+ if(t.closest('.sX')){var row=t.closest('[data-sid]').dataset.sid;sbSess=readSess().filter(function(s){return s.id!==row});renderSess()}
+});
+$('sbAddS').onclick=function(){sbSess=readSess();sbSess.push({id:nid(),type:'lec',day:0,start:'',end:'',room:''});renderSess()};
+$('sbSave').onclick=saveSub;$('sbClose').onclick=closeAll;
+$('sbDel').onclick=function(){
+ if($('sbDel').textContent!=='กดอีกครั้งเพื่อลบ'){$('sbDel').textContent='กดอีกครั้งเพื่อลบ';return}
+ var id=sbEdit.id;classes.subjects=classes.subjects.filter(function(s){return s.id!==id});classes.ov=classes.ov.filter(function(o){return o.subj!==id});saveClasses();closeAll()};
+
+/* ---- occurrence sheet ---- */
+function openOcc(o){
+ curOcc=o;occMode='';
+ $('oTitle').textContent=o.name;$('oTags').innerHTML=tagsH(o);
+ var rows=[];function row(k,v){if(v)rows.push('<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>')}
+ if(o.kind==='class'){row('รหัสวิชา',o.code);row('อาจารย์',o.teacher);row('หมู่เรียน',o.subj.section);row('ประเภท',o.extra?'คาบชดเชย':(o.type==='lab'?'Lab':'บรรยาย'))}
+ else row('ประเภท',TYN[o.talk.type||'co']);
+ row('วันที่',dfull(o.date));row('เวลา',o.end?o.start+'–'+o.end:'เริ่ม '+o.start+' (ไม่ระบุเวลาจบ)');
+ row('ห้อง',o.room);if(o.online)row('รูปแบบ','เรียนออนไลน์ครั้งนี้');
+ if(o.old)row('เดิม',odesc(o.old));
+ if(o.movedTo)row('สถานะ','เลื่อนไป '+dfull(o.movedTo));else if(o.cancelled)row('สถานะ','ยกเลิก');
+ row('หมายเหตุ',o.kind==='class'?o.subj.note:o.talk.note);
+ $('oInfo').innerHTML='<table class="it">'+rows.join('')+'</table>';
+ var a=[];
+ if(o.kind==='talk')a.push(['opent','เปิดนัดนี้ (แก้ไข / เลื่อน)']);
+ else if(o.extra)a.push(['chg','แก้ไขคาบชดเชย'],['onl',o.online?'เปลี่ยนเป็นเรียนที่ห้อง':'เรียนออนไลน์ครั้งนี้'],['xdel','ลบคาบชดเชย'],['sedit','แก้ไขวิชา']);
+ else if(o.cancelled)a.push(['rest','คืนค่าเดิม'],['sedit','แก้ไขวิชา']);
+ else{a.push(['chg','เลื่อน / เปลี่ยนห้อง'],['cx','ยกเลิกครั้งนี้'],['onl',o.online?'ยกเลิกการเรียนออนไลน์':'เรียนออนไลน์ครั้งนี้']);if(o.changed)a.push(['rest','คืนค่าเดิม']);a.push(['extra','+ คาบชดเชย'],['sedit','แก้ไขวิชา'])}
+ $('oActs').innerHTML=a.map(function(x){return '<button class="btn" data-oa="'+x[0]+'">'+x[1]+'</button>'}).join('');
+ $('oForm').style.display='none';$('oInfo').style.display='';$('oActs').style.display='';
+ closeAll();$('ovOcc').classList.add('show')}
+function openExtraFor(sb){
+ var se=(sb.sessions||[])[0]||{};
+ curOcc={kind:'class',subj:sb,name:sb.name,date:csel,start:se.start||'',end:se.end||'',room:se.room||'',type:se.type||'lec'};
+ $('oTitle').textContent=sb.name;$('oTags').innerHTML='';$('oInfo').innerHTML='';$('oActs').innerHTML='';
+ closeAll();$('ovOcc').classList.add('show');openOccForm('extra')}
+function openOccForm(mode){
+ occMode=mode;var o=curOcc;
+ $('oFTitle').textContent=mode==='change'?'เลื่อน / เปลี่ยนเฉพาะครั้งนี้':mode==='extra'?'เพิ่มคาบชดเชย':'แก้ไขคาบชดเชย';
+ $('oDate').value=o.date;$('oS').value=o.start||'';$('oE').value=o.end||'';$('oRoom').value=o.room||'';$('oOn').checked=!!o.online;$('oErr').textContent='';
+ $('oForm').style.display='';$('oInfo').style.display='none';$('oActs').style.display='none'}
+function removeOv(ov){classes.ov=classes.ov.filter(function(x){return x!==ov})}
+function origDate(o){return o.ov?o.ov.date:o.date}
+function saveOcc(){
+ var o=curOcc,v={date:$('oDate').value,start:$('oS').value,end:$('oE').value,room:$('oRoom').value.trim(),on:$('oOn').checked};
+ if(!v.date||!v.start){$('oErr').textContent='ใส่วันที่และเวลาเริ่ม';return}
+ if(v.end&&mins(v.end)<=mins(v.start)){$('oErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
+ if(occMode==='change'){
+  var d0=origDate(o),se=o.sess,old=findOv(se.id,d0);if(old)removeOv(old);
+  var ov={id:nid(),kind:'change',subj:o.subj.id,sess:se.id,date:d0,ndate:v.date,nstart:v.start,nend:v.end,nroom:v.room,nonline:v.on};
+  if(!sameBase(ov,se))classes.ov.push(ov)
+ }else if(occMode==='extra'){
+  classes.ov.push({id:nid(),kind:'extra',subj:o.subj.id,date:v.date,start:v.start,end:v.end,room:v.room,type:o.type||'lec',nonline:v.on})
+ }else{var x=o.ov;x.date=v.date;x.start=v.start;x.end=v.end;x.room=v.room;x.nonline=v.on}
+ csel=v.date;saveClasses();closeAll()}
+function occAct(k){
+ var o=curOcc;
+ if(k==='chg'){openOccForm(o.extra?'editextra':'change');return}
+ if(k==='extra'){openOccForm('extra');return}
+ if(k==='sedit'){openSub(o.subj.id);return}
+ if(k==='opent'){closeAll();openForm(o.talk.id);return}
+ if(k==='xdel'||k==='rest'){removeOv(o.ov)}
+ else if(k==='cx'){var d0=origDate(o),old=findOv(o.sess.id,d0);if(old)removeOv(old);classes.ov.push({id:nid(),kind:'cancel',subj:o.subj.id,sess:o.sess.id,date:d0})}
+ else if(k==='onl'){
+  if(o.extra)o.ov.nonline=!o.ov.nonline;
+  else{var ov=o.ov;if(!ov){ov={id:nid(),kind:'change',subj:o.subj.id,sess:o.sess.id,date:o.date,ndate:o.date,nstart:o.sess.start,nend:o.sess.end||'',nroom:o.sess.room||'',nonline:true};classes.ov.push(ov)}else{ov.nonline=!ov.nonline;if(sameBase(ov,o.sess))removeOv(ov)}}
+ }
+ saveClasses();closeAll()}
+$('ovOcc').addEventListener('click',function(e){var b=e.target.closest('[data-oa]'),q=e.target.closest('[data-q]');if(e.target===this){closeAll();return}if(q){if(q.dataset.q==='room'){$('oRoom').focus();$('oRoom').select()}else{var dd=pd($('oDate').value||curOcc.date);dd.setDate(dd.getDate()+(+q.dataset.q));$('oDate').value=f(dd)}return}if(b)occAct(b.dataset.oa)});
+$('oBack').onclick=function(){if(curOcc&&curOcc.k)openOcc(curOcc);else closeAll()};
+$('oSave').onclick=saveOcc;$('oClose').onclick=closeAll;
+
+/* ---- class tab events ---- */
+function openMoveDirect(o){
+ curOcc=o;$('oTitle').textContent=o.name;$('oTags').innerHTML=tagsH(o);$('oInfo').innerHTML='';$('oActs').innerHTML='';
+ closeAll();$('ovOcc').classList.add('show');openOccForm(o.extra?'editextra':'change')}
+$('vCl').addEventListener('click',function(e){
+ var t=e.target,b,o;
+ if(b=t.closest('[data-qm]')){o=occMap[b.dataset.qm];if(o.kind==='talk')openMove(o.talk.id);else openMoveDirect(o);return}
+ if(b=t.closest('[data-qc]')){o=occMap[b.dataset.qc];if(o.kind==='talk')toggleCancel(o.talk.id);else{curOcc=o;occAct(o.extra?'xdel':(o.cancelled?'rest':'cx'))}return}
+ if(b=t.closest('[data-cw]')){var d=pd(csel);d.setDate(d.getDate()+(+b.dataset.cw));csel=f(d);renderClasses();return}
+ if(b=t.closest('[data-cm]')){var d2=pd(csel);d2.setDate(1);d2.setMonth(d2.getMonth()+(+b.dataset.cm));csel=f(d2);renderClasses();return}
+ if(b=t.closest('[data-cd]')){csel=b.dataset.cd;renderClasses();return}
+ if(b=t.closest('[data-cv]')){prefs.cview=b.dataset.cv;savePrefs();renderClasses();return}
+ if(b=t.closest('[data-cmx]')){prefs.cmix=b.dataset.cmx==='1';savePrefs();renderClasses();return}
+ if(t.closest('#cMonth')||t.closest('#cCalT')){prefs.cmv=!prefs.cmv;savePrefs();renderClasses();return}
+ if(t.closest('#cToday')){csel=todayS;renderClasses();return}
+ if(b=t.closest('[data-occ]')){openOcc(occMap[b.dataset.occ]);return}
+ if(b=t.closest('[data-sedit]')){openSub(b.dataset.sedit);return}
+ if(b=t.closest('[data-sextra]')){openExtraFor(subjOf(b.dataset.sextra));return}
+ if(t.closest('#cAdd')){openSub(null);return}
+ if(t.closest('#cDl')){$('dcMsg').textContent='';closeAll();$('ovDlC').classList.add('show')}
+});
+/*CL3*/
+var INK2='#5b4b66',FFN='"Prompt","Noto Sans Thai",sans-serif',FHN='"Mali","Prompt","Noto Sans Thai",sans-serif',dcScope='week';
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function spark(x,cx,cy,r,col){x.fillStyle=col;x.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4-Math.PI/2,rad=i%2?r*0.35:r;x.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}x.closePath();x.fill()}
+function heart(x,cx,cy,s,col){x.fillStyle=col;x.beginPath();x.moveTo(cx,cy+s*0.9);x.bezierCurveTo(cx-s*1.6,cy-s*0.2,cx-s*0.6,cy-s*1.3,cx,cy-s*0.45);x.bezierCurveTo(cx+s*0.6,cy-s*1.3,cx+s*1.6,cy-s*0.2,cx,cy+s*0.9);x.fill()}
+function wrapT(x,text,maxW,maxL){
+ var seg;try{seg=Array.from(new Intl.Segmenter('th',{granularity:'word'}).segment(text),function(s){return s.segment})}catch(e){seg=Array.from(text)}
+ var parts=[];seg.forEach(function(s){if(x.measureText(s).width>maxW)Array.prototype.push.apply(parts,Array.from(s));else parts.push(s)});
+ var lines=[],cur='';
+ parts.forEach(function(s){var t=cur+s;if(cur&&x.measureText(t).width>maxW){lines.push(cur);cur=s.replace(/^\s+/,'')}else cur=t});
+ if(cur)lines.push(cur);
+ if(lines.length>maxL){lines=lines.slice(0,maxL);var l=lines[maxL-1];while(l.length>1&&x.measureText(l+'…').width>maxW)l=l.slice(0,-1);lines[maxL-1]=l+'…'}
+ return lines}
+function ttCell(x,o,X,Y,Wc,Hc){
+ var ne=!o.end&&!o.cancelled;
+ x.save();if(o.cancelled)x.globalAlpha=.7;
+ rr(x,X,Y,Wc,Hc,14);x.fillStyle=o.cancelled?'#ffd9d9':o.color;x.fill();
+ x.lineWidth=3;x.strokeStyle=INK2;x.setLineDash((o.type==='lab'||o.kind==='talk')?[10,7]:[]);x.stroke();x.setLineDash([]);
+ if(ne){x.lineWidth=6;x.setLineDash([9,7]);x.beginPath();x.moveTo(X+Wc-3,Y+14);x.lineTo(X+Wc-3,Y+Hc-14);x.stroke();x.setLineDash([])}
+ var tx=X+12,ty=Y+9,mw=Wc-26-(ne?8:0),bot=Y+Hc-6;
+ x.textBaseline='top';x.textAlign='left';
+ var tg=tagList(o);
+ if(tg.length&&ty+24<=bot){x.font='500 15px '+FFN;var px=tx;tg.forEach(function(t){var w=x.measureText(t.t).width+14;if(px+w>X+Wc-8)return;rr(x,px,ty,w,22,8);x.fillStyle=t.c;x.fill();x.lineWidth=1.5;x.strokeStyle=INK2;x.stroke();x.fillStyle=INK2;x.fillText(t.t,px+7,ty+3);px+=w+6});ty+=28}
+ if(o.code&&ty+20<=bot){x.font='400 16px '+FFN;x.fillStyle='#6d5f78';x.fillText(fit(x,o.code,mw),tx,ty);ty+=21}
+ x.font='700 21px '+FFN;x.fillStyle=INK2;
+ var nl=wrapT(x,o.name,mw,2);
+ for(var i=0;i<nl.length;i++){if(ty+26>bot)break;x.fillText(nl[i],tx,ty);if(o.cancelled)x.fillRect(tx,ty+13,x.measureText(nl[i]).width,2);ty+=26}
+ if(o.room&&ty+22<=bot){x.font='500 17px '+FFN;x.fillStyle=INK2;x.fillText(fit(x,'ห้อง '+o.room,mw),tx,ty);ty+=22}
+ if(o.teacher&&ty+20<=bot){x.font='400 16px '+FFN;x.fillStyle='#6d5f78';x.fillText(fit(x,o.teacher,mw),tx,ty)}
+ x.restore()}
+function ttPrep(scope){
+ var dates=wk(csel),oc=getOcc(dates,scope==='week');
+ if(scope==='week')oc=oc.concat(talkOcc(dates));
+ markClash(oc);
+ return{scope:scope,oc:oc,lay:layoutAll(oc,dates),legend:legendLines(oc),changes:scope==='week'?changesList(oc):[],subjects:classes.subjects,
+  sub:scope==='week'?'สัปดาห์ '+weekLabel(dates):'ตารางถาวร (ไม่รวมนัดและที่เลื่อน)'}}
+function ttTop(x,W,H,d){
+ spark(x,W-330,60,20,'#ffd76a');spark(x,W-290,122,11,'#a8d8ff');heart(x,430,58,16,'#ffb3c7');spark(x,580,52,13,'#c3e0bb');
+ x.textAlign='left';x.textBaseline='alphabetic';
+ x.fillStyle='#e0709d';x.font='700 68px '+FHN;x.fillText('ตารางเรียน',60,105);
+ x.fillStyle=INK2;x.font='500 28px '+FFN;x.fillText(d.sub,64,152);
+ var cx=W-100,cy=88,r=46;
+ x.save();x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.closePath();
+ if(d.img){x.clip();x.drawImage(d.img,cx-r,cy-r,2*r,2*r)}
+ else{x.fillStyle='#a8d8ff';x.fill();x.fillStyle=INK2;x.font='700 40px '+FHN;x.textAlign='center';x.textBaseline='middle';x.fillText((Array.from(dispName())[0]||'?').toUpperCase(),cx,cy+2)}
+ x.restore();
+ x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.lineWidth=4;x.strokeStyle=INK2;x.stroke();
+ x.font='700 26px '+FHN;x.fillStyle=INK2;x.textAlign='right';x.textBaseline='alphabetic';x.fillText(fit(x,dispName(),300),cx-r-18,100);x.textAlign='left';
+ var lay=d.lay,cols=lay.cols,LW=120,gx=60+LW+10,gw=W-60-gx,cw=gw/cols,y0=200,m;
+ x.fillStyle='#fff1c9';rr(x,60,y0,LW,46,12);x.fill();x.strokeStyle='#c9bad3';x.lineWidth=2;x.stroke();
+ x.fillStyle=INK2;x.font='700 24px '+FHN;x.textAlign='center';x.textBaseline='middle';x.fillText('เวลา',60+LW/2,y0+24);
+ x.font='500 19px '+FFN;
+ for(m=lay.lo;m<lay.hi;m+=60){var X=gx+(m-lay.lo)/30*cw;x.fillStyle='#f3eee9';rr(x,X+2,y0,2*cw-4,46,12);x.fill();x.strokeStyle='#c9bad3';x.lineWidth=2;x.stroke();x.fillStyle=INK2;x.fillText(p2(m/60)+'.00–'+p2(m/60+1)+'.00',X+cw,y0+24)}
+ x.textAlign='left';
+ var nl=d.legend.length,legH=nl?nl*30+60:0,tot=0;lay.days.forEach(function(q){tot+=q.lanes});
+ var rowH=H?Math.max(70,Math.min(118,Math.floor((H-(y0+58)-legH-50-lay.days.length*10)/tot))):118;
+ var y=y0+58;
+ lay.days.forEach(function(q){
+  var dh=q.lanes*rowH;
+  x.fillStyle=DAYC[q.i];rr(x,60,y,LW,dh-8,16);x.fill();x.strokeStyle='#c9bad3';x.lineWidth=2;x.stroke();
+  x.fillStyle=INK2;x.font='700 32px '+FHN;x.textAlign='center';x.textBaseline='middle';x.fillText(DAYN[q.i],60+LW/2,y+(dh-8)/2);x.textAlign='left';
+  for(var m2=lay.lo;m2<lay.hi;m2+=60){var X2=gx+(m2-lay.lo)/30*cw;x.fillStyle='#fff';rr(x,X2+2,y,2*cw-4,dh-8,12);x.fill();x.strokeStyle='#e3dce8';x.lineWidth=2;x.stroke()}
+  q.list.forEach(function(o){ttCell(x,o,gx+(o.vs-lay.lo)/30*cw+2,y+o.lane*rowH+4,(o.ve-o.vs)/30*cw-4,rowH-12)});
+  y+=dh+10});
+ x.textBaseline='alphabetic';
+ if(nl){x.fillStyle='#e0709d';x.font='700 26px '+FHN;x.fillText('สัญลักษณ์',60,y+30);x.fillStyle=INK2;x.font='400 20px '+FFN;d.legend.forEach(function(t,i){x.fillText('• '+t,70,y+62+i*30)});y+=legH}
+ return y}
+function ttBottom(x,W,y,Hl,d){
+ var lim=Hl?Hl-50:1e9,full=true;x.textAlign='left';x.textBaseline='alphabetic';
+ function head(t){if(y+60>lim){full=false;return false}x.fillStyle='#e0709d';x.font='700 30px '+FHN;x.fillText(t,60,y+32);y+=50;return true}
+ function line(t,font,col,ind){if(y+30>lim){full=false;return false}x.font=font;x.fillStyle=col;x.fillText(fit(x,t,W-120-ind),60+ind,y+22);y+=30;return true}
+ if(d.changes.length&&head('การเปลี่ยนแปลงสัปดาห์นี้')){for(var i=0;i<d.changes.length;i++)if(!line('• '+d.changes[i],'400 21px '+FFN,INK2,0))break;y+=16}
+ if(d.subjects.length&&head('รายวิชา')){
+  for(var k=0;k<d.subjects.length;k++){var sb=d.subjects[k];
+   if(!line((sb.code?sb.code+'  ':'')+sb.name,'700 22px '+FFN,INK2,0))break;
+   var meta=[];if(sb.teacher)meta.push('อาจารย์ '+sb.teacher);if(sb.section)meta.push('หมู่ '+sb.section);
+   var ss=(sb.sessions||[]).map(function(se){return (se.type==='lab'?'Lab':'บรรยาย')+' '+DAYS[se.day]+' '+tr(se)+(se.room?' ห้อง '+se.room:'')}).join('   |   ');
+   if(meta.length)line(meta.join(' · '),'400 19px '+FFN,'#6d5f78',24);
+   line(ss||'ยังไม่ระบุเวลา','400 19px '+FFN,'#6d5f78',24);y+=10}}
+ return y}
+function loadImg(src){return new Promise(function(res){if(!src||src.indexOf('data:image/')!==0)return res(null);var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=src})}
+function mkC(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fffaf3';x.fillRect(0,0,w,h);return{c:c,x:x}}
+function saveBlob(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
+async function doDlC(kind){
+ var msg=$('dcMsg');msg.textContent='กำลังสร้างไฟล์...';
+ try{
+  if(!classes.subjects.length){msg.textContent='ยังไม่มีวิชาในตาราง';return}
+  try{await document.fonts.load('700 30px Mali');await document.fonts.load('500 30px Mali');await document.fonts.load('400 20px Prompt');await document.fonts.load('500 20px Prompt');await document.fonts.load('700 20px Prompt')}catch(e){}
+  var d=ttPrep(dcScope),W=1754,blob,name='class-timetable-'+(dcScope==='week'?csel:'term')+(kind==='png'?'.png':'.pdf');
+  d.img=await loadImg(profile.photo);
+  if(kind==='png'){
+   var T=mkC(W,4200),y=ttTop(T.x,W,0,d);y=ttBottom(T.x,W,y,0,d);
+   var Hn=Math.min(4200,Math.ceil(y+50)),C=mkC(W,Hn);C.x.drawImage(T.c,0,0,W,Hn,0,0,W,Hn);
+   blob=await new Promise(function(r){C.c.toBlob(r,'image/png')})
+  }else{
+   var P1=mkC(W,1240);ttTop(P1.x,W,1240,d);var cs=[P1.c];
+   if(d.changes.length||d.subjects.length){var P2=mkC(W,1240),x2=P2.x;x2.fillStyle='#e0709d';x2.font='700 48px '+FHN;x2.textAlign='left';x2.textBaseline='alphabetic';x2.fillText('ตารางเรียน (ต่อ)',60,90);x2.fillStyle=INK2;x2.font='500 26px '+FFN;x2.fillText(d.sub,64,130);spark(x2,W-120,70,20,'#ffd76a');heart(x2,W-190,72,14,'#ffb3c7');ttBottom(x2,W,170,1240,d);cs.push(P2.c)}
+   blob=buildPdf(cs,842,595)}
+  saveBlob(blob,name);msg.textContent='ดาวน์โหลดแล้ว ดูในโฟลเดอร์ดาวน์โหลดของเครื่อง'
+ }catch(e){msg.textContent='สร้างไฟล์ไม่สำเร็จ ('+((e&&e.message)||'error')+')'}}
+$('ovDlC').addEventListener('click',function(e){var b=e.target.closest('[data-dc]');if(e.target===this){closeAll();return}
+ if(b){dcScope=b.dataset.dc;document.querySelectorAll('#dcSeg button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+$('dcPdf').onclick=function(){doDlC('pdf')};$('dcPng').onclick=function(){doDlC('png')};$('dcClose').onclick=closeAll;
+setTab(prefs.tab);
+/*CL3END*/
+
 load();render();
 </script>
 <script type="module">
@@ -435,18 +911,22 @@ import {initializeFirestore,persistentLocalCache,doc,onSnapshot,setDoc} from "ht
 const firebaseConfig={apiKey:"AIzaSyC5Y-jH79lgxYQbwmK8IP2q-wdOjjj2fBA",authDomain:"cooptalk-d2515.firebaseapp.com",projectId:"cooptalk-d2515",storageBucket:"cooptalk-d2515.firebasestorage.app",messagingSenderId:"959980901033",appId:"1:959980901033:web:4f0eef87766b79d9338fb8"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache()});
 const g=i=>document.getElementById(i);
-let unsub=null,ref=null,unsubP=null,profRef=null;
+let unsub=null,ref=null,unsubP=null,profRef=null,unsubC=null,classRef=null;
 window.syncPend=0;
 window.cloudProfile=function(){if(!profRef)return;window.syncPend++;window.setSync('pending');setDoc(profRef,{name:window.profile.name,photo:window.profile.photo,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
+window.cloudClasses=function(){if(!classRef)return;window.syncPend++;window.setSync('pending');setDoc(classRef,{subjects:window.classes.subjects,ov:window.classes.ov,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 window.cloudSave=function(){if(!ref)return;window.syncPend++;window.setSync('pending');setDoc(ref,{items:window.items,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 onAuthStateChanged(auth,function(u){
  if(unsub){unsub();unsub=null}
  if(unsubP){unsubP();unsubP=null}
- if(!u){ref=null;profRef=null;window.items=[];window.profile={name:'',photo:''};window.gName='';window.renderProfile();window.render();g('ovLogin').classList.add('show');return}
+ if(unsubC){unsubC();unsubC=null}
+ if(!u){ref=null;profRef=null;window.items=[];window.profile={name:'',photo:''};window.gName='';window.renderProfile();classRef=null;window.classes={subjects:[],ov:[]};window.renderClasses();window.render();g('ovLogin').classList.add('show');return}
  g('ovLogin').classList.remove('show');g('sUser').textContent='บัญชี: '+u.email;
  ref=doc(db,'users',u.uid,'app','schedule');
  profRef=doc(db,'users',u.uid,'app','profile');window.gName=u.displayName||'';window.renderProfile();
  unsubP=onSnapshot(profRef,function(s){if(s.metadata.hasPendingWrites)return;var d=s.exists()?s.data():{};window.profile={name:d.name||'',photo:d.photo||''};window.renderProfile()},function(){});
+ classRef=doc(db,'users',u.uid,'app','classes');
+ unsubC=onSnapshot(classRef,function(s){if(s.metadata.hasPendingWrites)return;var d=s.exists()?s.data():{};window.classes={subjects:d.subjects||[],ov:d.ov||[]};window.renderClasses()},function(){});
  unsub=onSnapshot(ref,function(s){
   if(s.metadata.hasPendingWrites)return;
   if(s.exists()){window.items=s.data().items||[]}
