@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>CoopTalk</title>
+<title>Schedule</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700&family=Mali:wght@500;700&display=swap">
 <link rel="manifest" href="manifest.json">
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#c4dffb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CoopTalk">
+<meta name="apple-mobile-web-app-title" content="Schedule">
 <style>
 :root{--bg:#fdf8f7;--ink:#1a1a1a;--card:#fff;--blue:#a8d8ff;--yel:#ffe66d;--red:#ff6b6b;--mute:#6b6b6b;--faint:#d9d4d2;--onblue:#1a1a1a;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -134,6 +134,8 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .ck{display:flex;align-items:center;gap:8px}
 #vCl label{font-size:14px}
 .dot.k{background:var(--ink)}
+.tychips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tychip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;background:var(--card);font-size:14px}.tychip button{border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer;padding:0 2px;min-width:28px;min-height:32px}
+#cSubSec{cursor:pointer;align-items:center}#cSubT{padding:4px 14px;min-height:40px}#cSubT span{display:inline-block;transition:transform .15s}#cSubT.shut span{transform:rotate(-90deg)}
 .tbox{flex:none;width:60px;min-height:46px;border:2px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1a1a;font-size:15px;line-height:1.25}
 .tbox small{font-size:12px;color:#444}
 .tg2{font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px}
@@ -143,7 +145,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </head>
 <body>
 <div class="wrap">
-<header><button class="who" id="bWho" aria-label="เปิดโปรไฟล์และการตั้งค่า"><span class="av sm" id="avSm"></span><span class="nm" id="nmSm"></span></button><h1>CoopTalk<i id="syncDot" class="sd" role="img" aria-label="กำลังเชื่อมต่อ…" title="กำลังเชื่อมต่อ…"></i></h1><button class="btn" id="bSet" style="justify-self:end" aria-label="ตั้งค่า">⚙</button></header>
+<header><button class="who" id="bWho" aria-label="เปิดโปรไฟล์และการตั้งค่า"><span class="av sm" id="avSm"></span><span class="nm" id="nmSm"></span></button><h1>Schedule<i id="syncDot" class="sd" role="img" aria-label="กำลังเชื่อมต่อ…" title="กำลังเชื่อมต่อ…"></i></h1><button class="btn" id="bSet" style="justify-self:end" aria-label="ตั้งค่า">⚙</button></header>
 <div class="tabs"><button class="btn" id="tabCo">นัดหมาย</button><button class="btn" id="tabCl">ตารางเรียน</button></div>
 <div id="vCo">
 <div class="bar"><button class="btn month" id="bMonth"></button><button class="btn" id="bView" aria-label="สลับมุมมองสัปดาห์/เดือน">▦</button><button class="btn" id="bDl" aria-label="ดาวน์โหลดตารางเดือนนี้">⬇</button><button class="btn" id="bToday">วันนี้</button></div>
@@ -157,11 +159,11 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="bar"><button class="btn month" id="cMonth"></button><button class="btn" id="cCalT" aria-label="สลับมุมมองสัปดาห์/เดือน">▦</button><button class="btn" id="cDl" aria-label="ดาวน์โหลดตารางเรียน">⬇</button><button class="btn" id="cToday">วันนี้</button></div>
 <div id="cCal"></div>
 <div class="seg" id="cSeg" style="margin:10px 0 8px"><button data-cv="day">รายวัน</button><button data-cv="table">ตารางสัปดาห์</button></div>
-<div class="seg" id="cMix" style="margin-bottom:12px"><button data-cmx="1">รวมนัดบริษัท</button><button data-cmx="0">เฉพาะตารางเรียน</button></div>
+<div class="seg" id="cMix" style="margin-bottom:12px"><button data-cmx="1">รวมนัดหมาย</button><button data-cmx="0">เฉพาะตารางเรียน</button></div>
 <div id="cSum"></div>
 <div class="sec"><div><h2 id="cdTitle"></h2><div class="sub" id="cdSub"></div></div><button class="btn pri" id="cAdd">+ เพิ่มวิชา</button></div>
 <div id="cBody"></div><div id="cLeg"></div>
-<div class="sec"><h2>วิชาทั้งหมด</h2></div><div id="cSubs"></div>
+<div class="sec" id="cSubSec"><h2 id="cSubH">วิชาทั้งหมด</h2><button class="btn" id="cSubT" aria-expanded="true" aria-label="เปิดหรือปิดรายวิชาทั้งหมด"><span>▾</span></button></div><div id="cSubs"></div>
 </div>
 </div>
 
@@ -172,13 +174,13 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="row"><div><label for="fS">เริ่ม</label><input id="fS" type="time"></div><div><label for="fE">จบ (ไม่ใส่ก็ได้)</label><input id="fE" type="time"></div></div>
 <label for="fRoom">ห้อง / ตึก</label><input id="fRoom" placeholder="เช่น ห้อง 301 ตึก 9">
 <label for="fNote">ลิงก์ / หมายเหตุ</label><textarea id="fNote" placeholder="เช่น ลิงก์ Zoom หรือสิ่งที่ต้องเตรียม"></textarea>
-<label for="fTy">ประเภท</label><select id="fTy"><option value="co">ฟังบริษัท</option><option value="tr">อบรม</option><option value="ac">กิจกรรม</option><option value="ot">อื่นๆ</option></select>
+<label for="fTy">ประเภท</label><select id="fTy"></select><input id="fTyNew" maxlength="20" placeholder="ชื่อประเภทใหม่ เช่น สัมมนา" style="display:none;margin-top:8px" aria-label="ชื่อประเภทใหม่">
 <label for="fSt">สถานะ</label><select id="fSt"><option value="ok">ปกติ</option><option value="cancel">ยกเลิก</option></select>
 <div class="err" id="fErr" role="alert"></div>
 <div class="acts"><button class="btn" id="fCancel">ปิด</button><button class="btn del" id="fDel" style="display:none">ลบนัด</button><button class="btn pri" id="fSave">บันทึก</button></div>
 </div></div>
 
-<div class="ov" id="ovLogin"><div class="sheet" role="dialog" aria-modal="true"><h3>CoopTalk</h3><div class="sub">เข้าสู่ระบบด้วย Google เพื่อเปิดตารางของคุณ ข้อมูลจะซิงก์ทุกเครื่องและเห็นได้เฉพาะบัญชีของคุณ</div><div class="acts"><button class="btn pri" id="bLogin">เข้าสู่ระบบด้วย Google</button></div><div class="err" id="lMsg" role="alert"></div></div></div>
+<div class="ov" id="ovLogin"><div class="sheet" role="dialog" aria-modal="true"><h3>Schedule</h3><div class="sub">เข้าสู่ระบบด้วย Google เพื่อเปิดตารางของคุณ ข้อมูลจะซิงก์ทุกเครื่องและเห็นได้เฉพาะบัญชีของคุณ</div><div class="acts"><button class="btn pri" id="bLogin">เข้าสู่ระบบด้วย Google</button></div><div class="err" id="lMsg" role="alert"></div></div></div>
 
 <div class="ov" id="ovDl"><div class="sheet" role="dialog" aria-modal="true">
 <h3 id="dTitle2">ดาวน์โหลดตารางเดือนนี้</h3>
@@ -229,8 +231,10 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="ov" id="ovDlC"><div class="sheet" role="dialog" aria-modal="true">
 <h3>ดาวน์โหลดตารางเรียน</h3>
 <div class="seg" id="dcSeg"><button data-dc="week" class="on">สัปดาห์นี้ (รวมนัดและที่เลื่อน)</button><button data-dc="term">ตารางถาวร</button></div>
-<div class="sub" style="margin-top:8px">ตารางถาวร = ตารางประจำทุกสัปดาห์ ไม่รวมนัดบริษัท และไม่รวมที่เลื่อน/ยกเลิก</div>
-<div class="sub" style="margin:8px 0">ไฟล์สไตล์น่ารัก มีสัญลักษณ์ รายการเปลี่ยนแปลง และรายชื่อวิชาแนบท้าย</div>
+<div class="sub" style="margin-top:8px">ตารางถาวร = ตารางประจำทุกสัปดาห์ ไม่รวมนัดหมาย และไม่รวมที่เลื่อน/ยกเลิก</div>
+<div class="sub" style="margin:8px 0">ไฟล์สไตล์น่ารัก</div>
+<label class="ck" style="margin-top:12px"><input type="checkbox" id="dcDesc" checked style="width:auto;min-height:20px"> รวมคำอธิบาย (สัญลักษณ์ รายการเปลี่ยนแปลง รายชื่อวิชา)</label>
+<div class="sub">ไม่ติ๊ก = ได้เฉพาะตาราง</div>
 <div class="acts"><button class="btn pri" id="dcPdf">ไฟล์ PDF</button><button class="btn pri" id="dcPng">ไฟล์ภาพ (PNG)</button></div>
 <div class="sub" id="dcMsg" style="margin-top:8px" role="status"></div>
 <div class="acts"><button class="btn" id="dcClose">ปิด</button></div>
@@ -248,6 +252,10 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <h4>สีเน้น</h4>
 <div class="sws" id="sws"></div>
 <div class="sub" style="margin-top:6px">ธีมและสีเน้นจำแยกตามแต่ละเครื่อง</div>
+<h4>ประเภทนัดหมาย</h4>
+<div class="box"><div class="sub">ประเภทที่เลือกได้ตอนเพิ่มนัดหมาย ประเภทของคุณเองลบได้ด้วยปุ่ม × (นัดเดิมที่ใช้ประเภทนั้นยังแสดงชื่อเดิม)</div><div class="tychips" id="tyList"></div>
+<div class="row" style="grid-template-columns:1fr auto;margin-top:10px"><input id="tyNew" maxlength="20" placeholder="ชื่อประเภทใหม่ เช่น สัมมนา" aria-label="ชื่อประเภทใหม่"><button class="btn pri" id="tyAdd">เพิ่ม</button></div>
+<div class="err" id="tyErr" role="alert"></div></div>
 <h4>บัญชีและการซิงก์</h4>
 <div class="box"><div class="sub" id="sUser"></div><div style="margin-top:4px"><b id="sSync">กำลังเชื่อมต่อ…</b></div>
 <div class="acts"><button class="btn" id="sOut">ออกจากระบบ</button></div></div>
@@ -303,7 +311,7 @@ function renderCal(){
  $('cal').innerHTML=h;
 }
 function card(it){
- var tags='';if(it.type&&it.type!=='co')tags+='<span class="tag gray">'+TYN[it.type]+'</span>';
+ var tags='';if(it.type&&it.type!=='co')tags+='<span class="tag gray">'+esc(typeName(it.type))+'</span>';
  if(it.status==='cancel')tags+='<span class="tag red">ยกเลิก</span>';
  if(it.changes&&it.changes.length&&it.status!=='cancel')tags+='<span class="tag">เปลี่ยนแล้ว</span>';
  if(clash(it))tags+='<span class="tag red">เวลาชน</span>';
@@ -329,7 +337,7 @@ function openForm(id){
  $('fTitle').textContent=it?'แก้ไขนัด':'เพิ่มนัด';
  $('fCo').value=it?it.company:'';$('fDate').value=it?it.date:sel;
  $('fS').value=it?it.start:'09:00';$('fE').value=it?it.end:'';
- $('fRoom').value=it?it.room:'';$('fNote').value=it?it.note:'';$('fSt').value=it?it.status:'ok';$('fTy').value=it?(it.type||'co'):'co';
+ $('fRoom').value=it?it.room:'';$('fNote').value=it?it.note:'';$('fSt').value=it?it.status:'ok';fillTypeSel(it?(it.type||'co'):'co');
  $('fDel').style.display=it?'':'none';$('fDel').textContent='ลบนัด';$('fErr').textContent='';
  $('ovForm').classList.add('show');$('fCo').focus();
 }
@@ -343,10 +351,10 @@ function saveMove(){
  if(!v.date||!v.start){$('mErr').textContent='กรอกวันที่และเวลาเริ่มให้ครบ';return}
  if(v.end&&mins(v.end)<=mins(v.start)){$('mErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
  if(it.date!==v.date||it.start!==v.start||it.end!==v.end||it.room!==v.room){it.changes=it.changes||[];if(!it.changes.length)it.changes.push({date:it.date,start:it.start,end:it.end,room:it.room})}
- for(var k in v)it[k]=v[k];it.status='ok';save();sel=v.date;closeAll();render()}
+ for(var k in v)it[k]=v[k];it.status='ok';ensureType(v.type);save();sel=v.date;closeAll();render()}
 function toggleCancel(id){var it=findIt(id);it.status=it.status==='cancel'?'ok':'cancel';save();render()}
 function saveForm(){
- var v={company:$('fCo').value.trim(),date:$('fDate').value,start:$('fS').value,end:$('fE').value,room:$('fRoom').value.trim(),note:$('fNote').value.trim(),status:$('fSt').value,type:$('fTy').value};
+ var v={company:$('fCo').value.trim(),date:$('fDate').value,start:$('fS').value,end:$('fE').value,room:$('fRoom').value.trim(),note:$('fNote').value.trim(),status:$('fSt').value,type:resolveType()};if(v.type===null){$('fErr').textContent='ใส่ชื่อประเภทใหม่';return}
  if(!v.company||!v.date||!v.start){$('fErr').textContent='กรอกชื่อบริษัท วันที่ และเวลาเริ่ม';return}
  if(v.end&&mins(v.end)<=mins(v.start)){$('fErr').textContent='เวลาจบต้องหลังเวลาเริ่ม';return}
  var it=items.filter(function(x){return x.id===editId})[0];
@@ -461,10 +469,10 @@ function applyLook(){
  de.style.setProperty('--blue',isDark()?p[2]:p[1]);
 }
 if(mq.addEventListener)mq.addEventListener('change',function(){applyLook();renderSettings()});
-var profile={name:'',photo:''},gName='';
+var profile={name:'',photo:'',types:[]},gName='';
 function dispName(){return profile.name||gName||'ผู้ใช้'}
 function setAv(el){el.textContent='';if(profile.photo&&profile.photo.indexOf('data:image/')===0){var im=new Image();im.alt='';im.src=profile.photo;el.appendChild(im)}else el.textContent=(Array.from(dispName())[0]||'?').toUpperCase()}
-function renderProfile(){setAv($('avSm'));setAv($('avBig'));$('nmSm').textContent=dispName();if(document.activeElement!==$('pName'))$('pName').value=profile.name||'';$('pName').placeholder=gName||'ใส่ชื่อของคุณ'}
+function renderProfile(){setAv($('avSm'));setAv($('avBig'));$('nmSm').textContent=dispName();if(document.activeElement!==$('pName'))$('pName').value=profile.name||'';$('pName').placeholder=gName||'ใส่ชื่อของคุณ';if(window.renderTypes)renderTypes()}
 function saveProfile(){if(window.cloudProfile)window.cloudProfile()}
 $('pName').onchange=function(){profile.name=this.value.trim().slice(0,30);saveProfile();renderProfile()};
 $('pPick').onclick=function(){$('pFile').click()};
@@ -557,7 +565,7 @@ function layoutAll(oc,dates){
  lo=Math.max(0,lo);hi=Math.min(1440,hi);
  return{days:days,lo:lo,hi:hi,cols:(hi-lo)/30}}
 function tagList(o){var t=[];
- if(o.kind==='talk')t.push({t:TYN[o.talk.type||'co'],c:'#ffe66d'});
+ if(o.kind==='talk')t.push({t:typeName(o.talk.type),c:'#ffe66d'});
  if(o.type==='lab')t.push({t:'Lab',c:'#ffffff'});
  if(o.extra)t.push({t:'ชดเชย',c:'#ffe66d'});else if(o.changed)t.push({t:'เปลี่ยน',c:'#ffe66d'});
  if(o.cancelled)t.push({t:o.movedTo?'เลื่อนไป '+short(o.movedTo):'ยกเลิก',c:'#ff9e9e'});
@@ -567,7 +575,7 @@ function tagList(o){var t=[];
 function legendLines(oc){var L=[],h=function(fn){return oc.some(fn)};
  if(h(function(o){return !o.end&&!o.cancelled}))L.push('เส้นประที่ขอบขวา = ไม่ได้ระบุเวลาจบ (ประมาณ 1.5 ชั่วโมง)');
  if(h(function(o){return o.type==='lab'}))L.push('ขอบประ + ป้าย Lab = คาบปฏิบัติการ');
- if(h(function(o){return o.kind==='talk'}))L.push('พื้นเหลืองขอบประ = ฟังบริษัท / อบรม / กิจกรรม');
+ if(h(function(o){return o.kind==='talk'}))L.push('พื้นเหลืองขอบประ = นัดหมาย');
  if(h(function(o){return o.changed}))L.push('ป้ายเหลือง เปลี่ยน / ชดเชย = ต่างจากตารางปกติ (ค่าเดิมขีดฆ่า)');
  if(h(function(o){return o.cancelled}))L.push('สีแดงจาง = ยกเลิก หรือเลื่อนไปสัปดาห์อื่น');
  if(h(function(o){return o.online}))L.push('ป้ายออนไลน์ = เรียนออนไลน์ครั้งนี้');
@@ -584,10 +592,34 @@ function weekLabel(dates){var a=pd(dates[0]),b=pd(dates[6]);return a.getDate()+(
 function dfull(d){var x=pd(d);return 'วัน'+DAYN[dayIdx(d)]+' '+x.getDate()+' '+TS[x.getMonth()]+' '+(x.getFullYear()+543)}
 /*CL1END*/
 
+/*TY*/
+var BT=['co','tr','ac'];
+function typeName(t){t=t||'co';return TYN[t]||t}
+function customTypes(){return profile.types||[]}
+function findType(n){var l=n.toLowerCase(),i;
+ for(i=0;i<BT.length;i++)if(TYN[BT[i]].toLowerCase()===l||BT[i]===l)return BT[i];
+ var c=customTypes();for(i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];
+ return null}
+function ensureType(t){if(!t||BT.indexOf(t)>-1||t==='ot'||customTypes().indexOf(t)>-1)return;profile.types=customTypes().concat([t]);saveProfile();renderTypes()}
+function resolveType(){var v=$('fTy').value;if(v!=='__new__')return v;var n=$('fTyNew').value.trim().slice(0,20);if(!n)return null;return findType(n)||n}
+function fillTypeSel(cur){
+ var o=BT.map(function(k){return[k,TYN[k]]}).concat(customTypes().map(function(c){return[c,c]}));
+ if(cur&&!o.some(function(x){return x[0]===cur}))o.push([cur,typeName(cur)]);
+ $('fTy').innerHTML=o.map(function(x){return '<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>'}).join('')+'<option value="__new__">+ เพิ่มประเภทใหม่…</option>';
+ $('fTy').value=cur||'co';$('fTyNew').style.display='none';$('fTyNew').value=''}
+$('fTy').onchange=function(){var n=this.value==='__new__';$('fTyNew').style.display=n?'':'none';if(n)$('fTyNew').focus()};
+function renderTypes(){
+ if(!window.TYN||!$('tyList'))return;
+ $('tyList').innerHTML=BT.map(function(k){return '<span class="tychip">'+esc(TYN[k])+'</span>'}).join('')+customTypes().map(function(c,i){return '<span class="tychip">'+esc(c)+'<button data-tydel="'+i+'" aria-label="ลบประเภท '+esc(c)+'">×</button></span>'}).join('')}
+$('tyAdd').onclick=function(){var n=$('tyNew').value.trim().slice(0,20);if(!n){$('tyErr').textContent='ใส่ชื่อประเภทก่อน';return}if(findType(n)){$('tyErr').textContent='มีประเภทนี้อยู่แล้ว';return}$('tyErr').textContent='';ensureType(n);$('tyNew').value=''};
+$('ovSet').addEventListener('click',function(e){var b=e.target.closest('[data-tydel]');if(b){var c=customTypes().slice();c.splice(+b.dataset.tydel,1);profile.types=c;saveProfile();renderTypes()}});
+renderTypes();
+/*TYEND*/
+
 /*CL2*/
 prefs.tab=prefs.tab||'co';prefs.cview=prefs.cview||(window.innerWidth<640?'day':'table');prefs.cmv=!!prefs.cmv;if(prefs.cmix===undefined)prefs.cmix=true;
 function tagsH(o){return tagList(o).map(function(t){return '<span class="tg2" style="background:'+t.c+'">'+esc(t.t)+'</span>'}).join('')}
-function roomH(o){return (o.room?esc(o.room):'')+((o.old&&o.old.room&&o.old.room!==o.room)?' <span class="o-old">'+esc(o.old.room)+'</span>':'')}
+function roomH(o){var r=(o.room?esc(o.room):'')+((o.old&&o.old.room&&o.old.room!==o.room)?' <span class="o-old">'+esc(o.old.room)+'</span>':'');return r?'สถานที่: '+r:''}
 function cellHtml(o,a,b){
  var cls='ttc'+(!o.end&&!o.cancelled?' ttne':'')+((o.type==='lab'||o.kind==='talk')?' ttlab':'')+(o.cancelled?' ttx':'');
  var r=roomH(o);
@@ -668,6 +700,7 @@ function renderClasses(){
   lg=legendLines(oc);
  }
  $('cLeg').innerHTML=lg.length?'<div class="box" style="margin-bottom:6px"><div class="sub" style="font-weight:700;margin-bottom:4px">สัญลักษณ์ในตาราง</div>'+lg.map(function(t){return '<div class="sub">• '+esc(t)+'</div>'}).join('')+'</div>':'';
+ var shut=prefs.csub===false;$('cSubs').style.display=shut?'none':'';$('cSubH').textContent='วิชาทั้งหมด ('+classes.subjects.length+')';$('cSubT').classList.toggle('shut',shut);$('cSubT').setAttribute('aria-expanded',String(!shut));
  $('cSubs').innerHTML=classes.subjects.map(function(sb){
   var ss=(sb.sessions||[]).map(function(se){return (se.type==='lab'?'Lab':'บรรยาย')+' '+DAYS[se.day]+' '+esc(tr(se))+(se.room?' · '+esc(se.room):'')}).join('<br>');
   var meta=[];if(sb.teacher)meta.push(esc(sb.teacher));if(sb.section)meta.push('หมู่ '+esc(sb.section));
@@ -719,9 +752,9 @@ function openOcc(o){
  $('oTitle').textContent=o.name;$('oTags').innerHTML=tagsH(o);
  var rows=[];function row(k,v){if(v)rows.push('<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>')}
  if(o.kind==='class'){row('รหัสวิชา',o.code);row('อาจารย์',o.teacher);row('หมู่เรียน',o.subj.section);row('ประเภท',o.extra?'คาบชดเชย':(o.type==='lab'?'Lab':'บรรยาย'))}
- else row('ประเภท',TYN[o.talk.type||'co']);
+ else row('ประเภท',typeName(o.talk.type));
  row('วันที่',dfull(o.date));row('เวลา',o.end?o.start+'–'+o.end:'เริ่ม '+o.start+' (ไม่ระบุเวลาจบ)');
- row('ห้อง',o.room);if(o.online)row('รูปแบบ','เรียนออนไลน์ครั้งนี้');
+ row('สถานที่',o.room);if(o.online)row('รูปแบบ','เรียนออนไลน์ครั้งนี้');
  if(o.old)row('เดิม',odesc(o.old));
  if(o.movedTo)row('สถานะ','เลื่อนไป '+dfull(o.movedTo));else if(o.cancelled)row('สถานะ','ยกเลิก');
  row('หมายเหตุ',o.kind==='class'?o.subj.note:o.talk.note);
@@ -790,6 +823,7 @@ $('vCl').addEventListener('click',function(e){
  if(b=t.closest('[data-cmx]')){prefs.cmix=b.dataset.cmx==='1';savePrefs();renderClasses();return}
  if(t.closest('#cMonth')||t.closest('#cCalT')){prefs.cmv=!prefs.cmv;savePrefs();renderClasses();return}
  if(t.closest('#cToday')){csel=todayS;renderClasses();return}
+ if(t.closest('#cSubSec')){prefs.csub=prefs.csub===false;savePrefs();renderClasses();return}
  if(b=t.closest('[data-occ]')){openOcc(occMap[b.dataset.occ]);return}
  if(b=t.closest('[data-sedit]')){openSub(b.dataset.sedit);return}
  if(b=t.closest('[data-sextra]')){openExtraFor(subjOf(b.dataset.sextra));return}
@@ -823,7 +857,7 @@ function ttCell(x,o,X,Y,Wc,Hc){
  x.font='700 21px '+FFN;x.fillStyle=INK2;
  var nl=wrapT(x,o.name,mw,2);
  for(var i=0;i<nl.length;i++){if(ty+26>bot)break;x.fillText(nl[i],tx,ty);if(o.cancelled)x.fillRect(tx,ty+13,x.measureText(nl[i]).width,2);ty+=26}
- if(o.room&&ty+22<=bot){x.font='500 17px '+FFN;x.fillStyle=INK2;x.fillText(fit(x,'ห้อง '+o.room,mw),tx,ty);ty+=22}
+ if(o.room&&ty+22<=bot){x.font='500 17px '+FFN;x.fillStyle=INK2;x.fillText(fit(x,'สถานที่: '+o.room,mw),tx,ty);ty+=22}
  if(o.teacher&&ty+20<=bot){x.font='400 16px '+FFN;x.fillStyle='#6d5f78';x.fillText(fit(x,o.teacher,mw),tx,ty)}
  x.restore()}
 function ttPrep(scope){
@@ -886,6 +920,7 @@ async function doDlC(kind){
   try{await document.fonts.load('700 30px Mali');await document.fonts.load('500 30px Mali');await document.fonts.load('400 20px Prompt');await document.fonts.load('500 20px Prompt');await document.fonts.load('700 20px Prompt')}catch(e){}
   var d=ttPrep(dcScope),W=1754,blob,name='class-timetable-'+(dcScope==='week'?csel:'term')+(kind==='png'?'.png':'.pdf');
   d.img=await loadImg(profile.photo);
+  if(!$('dcDesc').checked){d.legend=[];d.changes=[];d.subjects=[];name=name.replace(/(\.\w+)$/,'-table$1')}
   if(kind==='png'){
    var T=mkC(W,4200),y=ttTop(T.x,W,0,d);y=ttBottom(T.x,W,y,0,d);
    var Hn=Math.min(4200,Math.ceil(y+50)),C=mkC(W,Hn);C.x.drawImage(T.c,0,0,W,Hn,0,0,W,Hn);
@@ -913,18 +948,18 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore
 const g=i=>document.getElementById(i);
 let unsub=null,ref=null,unsubP=null,profRef=null,unsubC=null,classRef=null;
 window.syncPend=0;
-window.cloudProfile=function(){if(!profRef)return;window.syncPend++;window.setSync('pending');setDoc(profRef,{name:window.profile.name,photo:window.profile.photo,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
+window.cloudProfile=function(){if(!profRef)return;window.syncPend++;window.setSync('pending');setDoc(profRef,{name:window.profile.name,photo:window.profile.photo,types:window.profile.types||[],updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 window.cloudClasses=function(){if(!classRef)return;window.syncPend++;window.setSync('pending');setDoc(classRef,{subjects:window.classes.subjects,ov:window.classes.ov,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 window.cloudSave=function(){if(!ref)return;window.syncPend++;window.setSync('pending');setDoc(ref,{items:window.items,updated:Date.now()}).then(function(){window.syncPend--;window.setSync(window.syncPend?'pending':'synced')}).catch(function(e){window.syncPend--;window.setSync('error')})};
 onAuthStateChanged(auth,function(u){
  if(unsub){unsub();unsub=null}
  if(unsubP){unsubP();unsubP=null}
  if(unsubC){unsubC();unsubC=null}
- if(!u){ref=null;profRef=null;window.items=[];window.profile={name:'',photo:''};window.gName='';window.renderProfile();classRef=null;window.classes={subjects:[],ov:[]};window.renderClasses();window.render();g('ovLogin').classList.add('show');return}
+ if(!u){ref=null;profRef=null;window.items=[];window.profile={name:'',photo:'',types:[]};window.gName='';window.renderProfile();classRef=null;window.classes={subjects:[],ov:[]};window.renderClasses();window.render();g('ovLogin').classList.add('show');return}
  g('ovLogin').classList.remove('show');g('sUser').textContent='บัญชี: '+u.email;
  ref=doc(db,'users',u.uid,'app','schedule');
  profRef=doc(db,'users',u.uid,'app','profile');window.gName=u.displayName||'';window.renderProfile();
- unsubP=onSnapshot(profRef,function(s){if(s.metadata.hasPendingWrites)return;var d=s.exists()?s.data():{};window.profile={name:d.name||'',photo:d.photo||''};window.renderProfile()},function(){});
+ unsubP=onSnapshot(profRef,function(s){if(s.metadata.hasPendingWrites)return;var d=s.exists()?s.data():{};window.profile={name:d.name||'',photo:d.photo||'',types:d.types||[]};window.renderProfile()},function(){});
  classRef=doc(db,'users',u.uid,'app','classes');
  unsubC=onSnapshot(classRef,function(s){if(s.metadata.hasPendingWrites)return;var d=s.exists()?s.data():{};window.classes={subjects:d.subjects||[],ov:d.ov||[]};window.renderClasses()},function(){});
  unsub=onSnapshot(ref,function(s){
